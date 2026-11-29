@@ -865,17 +865,21 @@
         }
 
         .map-origin {
-            cursor: pointer;
             opacity: 0.88;
-            transform-box: fill-box;
-            transform-origin: center;
-            transition: opacity 0.18s ease, filter 0.18s ease, transform 0.18s ease;
+            pointer-events: none;
+            transition: opacity 0.18s ease;
+        }
+
+        .map-origin-hit {
+            pointer-events: all;
         }
 
         .map-origin:hover {
             opacity: 1;
+        }
+
+        .map-origin:hover .map-origin-dot {
             filter: brightness(2.4) drop-shadow(0 0 5px #48dfff);
-            transform: scale(1.35);
         }
 
         .map-origin-label {
@@ -889,12 +893,6 @@
         }
 
         .map-origin:hover .map-origin-label { fill: #fff; }
-        .map-origin:hover circle:last-of-type { animation: mapPulse 0.7s ease-in-out infinite alternate; }
-
-        @keyframes mapPulse {
-            from { r: 2.8px; }
-            to { r: 5.5px; }
-        }
 
         .map-legend {
             position: absolute;
@@ -1653,6 +1651,13 @@
         .mm-node-sub {
             font: 500 0.74rem "SFMono-Regular", Consolas, monospace;
             color: var(--muted);
+            overflow-wrap: anywhere;
+        }
+        .mm-node-reply {
+            margin-top: 4px;
+            color: #e2f2ff;
+            font: 500 0.74rem "SFMono-Regular", Consolas, monospace;
+            max-inline-size: 48ch;
             overflow-wrap: anywhere;
         }
         .mm-fold-btn {
@@ -3865,6 +3870,11 @@
             const commandChildren = bio.pulses.map((p, idx) => {
                 const matchedBins = matchTurnBinaries(p, binaries);
                 const stepColor = matchedBins.length ? 'red' : (p.color === '#ff647c' ? 'red' : p.color === '#ffcc66' ? 'amber' : 'cyan');
+                const reply = pairs[idx]?.result?.Response;
+                const replyRecorded = typeof reply === 'string';
+                const replyPreview = replyRecorded
+                    ? shorten(reply.replace(/\s+/g, ' ').trim() || '(no visible output)', 120)
+                    : '(response not recorded)';
                 const stepChildren = [
                     {
                         id: `cmd-${idx}-chain`,
@@ -3886,16 +3896,20 @@
                         id: `cmd-${idx}-reply`,
                         kind: 'Honeypot Reply',
                         color: 'green',
-                        title: `FunnyPot Replied (${p.sourceShort})`,
-                        subtitle: `${p.engineLatency} · ${p.tokensLabel}`,
-                        summary: `${p.deceptionNote} FunnyPot returns realistic synthetic Linux output so the attacker continues revealing follow-on payloads.`,
-                        evidence: p.resp || '(empty stdout / silent command completion)',
-                        meta: {
+                        title: replyRecorded ? `FunnyPot Replied (${p.sourceShort})` : 'No Recorded Reply',
+                        subtitle: replyRecorded ? `${p.engineLatency} · ${p.tokensLabel}` : '',
+                        replyPreview,
+                        summary: replyRecorded
+                            ? `${p.deceptionNote} FunnyPot returns realistic synthetic Linux output so the attacker continues revealing follow-on payloads.`
+                            : 'The session data does not include a captured response for this command.',
+                        evidence: reply || replyPreview,
+                        evidenceLabel: 'Captured Reply',
+                        meta: replyRecorded ? {
                             'Response Source': p.sourceShort,
                             'Latency': p.engineLatency,
                             'LLM Tokens': p.tokensLabel,
                             'Failed Command': p.result?.FailedCommand ? 'Yes' : 'No',
-                        },
+                        } : null,
                         children: [],
                     },
                     {
@@ -4298,6 +4312,7 @@
                                 <span class="mm-node-kicker">${escapeHtml(node.kind || 'Artefact')}</span>
                                 <span class="mm-node-title">${escapeHtml(node.title || '')}</span>
                                 ${node.subtitle ? `<span class="mm-node-sub">${escapeHtml(node.subtitle)}</span>` : ''}
+                                ${node.replyPreview ? `<span class="mm-node-reply">${escapeHtml(node.replyPreview)}</span>` : ''}
                             </span>
                         </button>
                         ${foldBtn}
@@ -4338,7 +4353,7 @@
                 </div>
                 ${node.evidence ? `
                 <div>
-                    <div class="exchange-line-meta" style="margin-bottom:6px;">Observed Evidence</div>
+                    <div class="exchange-line-meta" style="margin-bottom:6px;">${escapeHtml(node.evidenceLabel || 'Observed Evidence')}</div>
                     <pre>${escapeHtml(node.evidence)}</pre>
                 </div>` : ''}
                 ${metaRows ? `<div class="kv">${metaRows}</div>` : ''}
@@ -4710,7 +4725,7 @@
                 const labelX = Math.min(925, Number(x) + 9);
                 const labelY = Math.max(18, Number(y) - 8);
                 const details = `${origin.country} / ${origin.samples} sessions / ${origin.commands} commands`;
-                return `<g class="map-origin"><title>${escapeHtml(details)} / ${origin.remotes.size} source IPs</title><path d="M ${x} ${y} Q 440 285 440 285" fill="none" stroke="${color}" stroke-width="1" opacity="0.32"/><circle cx="${x}" cy="${y}" r="${radius.toFixed(1)}" fill="${color}" opacity="0.18"/><circle cx="${x}" cy="${y}" r="2.8" fill="${color}"/><text class="map-origin-label" x="${labelX}" y="${labelY}">${escapeHtml(shorten(origin.country, 20))}</text></g>`;
+                return `<g class="map-origin"><title>${escapeHtml(details)} / ${origin.remotes.size} source IPs</title><path d="M ${x} ${y} Q 440 285 440 285" fill="none" stroke="${color}" stroke-width="1" opacity="0.32"/><circle cx="${x}" cy="${y}" r="${radius.toFixed(1)}" fill="${color}" opacity="0.18"/><circle class="map-origin-dot" cx="${x}" cy="${y}" r="2.8" fill="${color}"/><text class="map-origin-label" x="${labelX}" y="${labelY}">${escapeHtml(shorten(origin.country, 20))}</text><circle class="map-origin-hit" cx="${x}" cy="${y}" r="${Math.max(8, radius).toFixed(1)}" fill="transparent"/></g>`;
             }).join('');
             const gridLines = Array.from({ length: 13 }, (_, index) => {
                 const longitude = -180 + index * 30;

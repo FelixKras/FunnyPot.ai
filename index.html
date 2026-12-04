@@ -2010,7 +2010,6 @@
                         <span class="muted">Summary statistics and static binary analysis of real downloaded files</span>
                     </div>
                     <div class="panel">
-                        <p class="muted">Capture window: from <time datetime="2026-11-20T12:44:31Z">20 November 2026, 12:44:31 UTC</time>.</p>
                         <p class="muted" id="binariesFreshness">Loading binary statistics and downloaded files...</p>
                         <div class="hud-stats" id="binariesStats"></div>
                         <div class="exchange-toolbar" style="margin-top: 16px;">
@@ -2475,10 +2474,9 @@
         }
 
         function setupBinaries(publishedBinaries, sessions = sessionModels) {
-            const captureWindowStart = Date.parse('2026-11-20T12:44:31Z');
             const byKey = new Map();
             const addRecord = (record) => {
-                if (!record || !(Date.parse(record.CapturedAtUtc) >= captureWindowStart)) return;
+                if (!record) return;
                 const key = `${record.SessionId}|${record.ExchangeId || ''}|${record.StoredFilePath || record.OriginalFilename}|${record.Sha256 || ''}`;
                 if (!byKey.has(key)) byKey.set(key, record);
             };
@@ -2499,7 +2497,6 @@
             const allRecords = [...byKey.values()].sort((a, b) => new Date(b.CapturedAtUtc || 0) - new Date(a.CapturedAtUtc || 0));
             caughtBinaries = allRecords.filter(isRealAnalyzedBinary);
 
-            const totalRejectedStatsCount = allRecords.length - caughtBinaries.length;
             const uniqueHashes = new Set(caughtBinaries.map(b => b.Sha256).filter(Boolean)).size;
             const executableCount = caughtBinaries.filter(b => b.Analysis.IsExecutable).length;
             const packedCount = caughtBinaries.filter(b => b.Analysis.IsLikelyPackedOrEncrypted).length;
@@ -2511,8 +2508,8 @@
             if (freshnessEl) {
                 const latestCapture = caughtBinaries[0]?.CapturedAtUtc;
                 freshnessEl.textContent = caughtBinaries.length
-                    ? `Latest binary downloaded & analyzed: ${fmtTime(latestCapture)}. Presenting ${fmt.format(caughtBinaries.length)} real downloaded binary artifact${caughtBinaries.length === 1 ? '' : 's'} with verified static analysis (${fmt.format(totalRejectedStatsCount)} rejected/unstored transfer attempts summarized in statistics only).`
-                    : `No real downloaded binary files have been analyzed yet (${fmt.format(totalRejectedStatsCount)} rejected or unstored transfer attempts recorded in statistics).`;
+                    ? `Latest binary downloaded & analyzed: ${fmtTime(latestCapture)}. Presenting ${fmt.format(caughtBinaries.length)} real downloaded binary artifact${caughtBinaries.length === 1 ? '' : 's'} with verified static analysis.`
+                    : `No real downloaded binary files have been analyzed yet.`;
             }
 
             const statsEl = document.getElementById('binariesStats');
@@ -2524,8 +2521,7 @@
                     ['Packed / High Entropy', fmt.format(packedCount), 'Entropy ≥ 7.20 or UPX markers'],
                     ['With Threat Indicators', fmt.format(indicatorCount), 'Packers, miners, reverse shells'],
                     ['Originating Sessions', fmt.format(uniqueSessionsCount), 'Sessions that delivered real binaries'],
-                    ['Downloaded Volume', formatBytes(totalBytes), '50 MiB cap per source IP · Read-only (0400)'],
-                    ['Rejected / Unstored Attempts', fmt.format(totalRejectedStatsCount), 'Counted in statistics only']
+                    ['Downloaded Volume', formatBytes(totalBytes), '50 MiB cap per source IP · Read-only (0400)']
                 ];
                 statsEl.innerHTML = metrics.map(([label, value, note]) => summaryMetric(label, value, note)).join('');
             }

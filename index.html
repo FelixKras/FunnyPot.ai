@@ -1884,8 +1884,13 @@
                         <div class="bars" id="tacticBars"></div>
                     </div>
                     <div class="panel">
-                        <h3>SSH Banners</h3>
+                        <h3>SSH Server Banners</h3>
                         <div class="bars" id="bannerBars"></div>
+                    </div>
+                    <div class="panel">
+                        <h3>SSH Clients</h3>
+                        <p class="muted">Sessions by client-reported identification string in the retained SSH logs. Sessions without a client identifier are excluded.</p>
+                        <div class="bars" id="sshClientBars"></div>
                     </div>
                 </section>
 
@@ -3018,6 +3023,7 @@
             renderGeography(threatIntel || retainedSummary);
             renderBars('tacticBars', summarizeTactics(sessionModels), 'purple', 'MITRE');
             renderBars('bannerBars', summarizeBanners(sessionModels), 'amber', 'Banner');
+            renderSshClients(sessionModels);
             renderTimeOfDay(events, sessionModels);
             renderBars('commonCommandBars', summarizeCommonCommands(events, threatIntel), 'cyan');
             renderTopAttackerCommands(events, threatIntel, 10);
@@ -5554,6 +5560,19 @@
             return recentCommandResponsePairs(session)
                 .slice(0, 5)
                 .sort(compareExchangePairs);
+        }
+
+        function renderSshClients(sessions) {
+            const counts = Object.create(null);
+            const known = value => typeof value === 'string' && value.trim() && !/^(unknown|pending)$/i.test(value.trim());
+            for (const session of sessions) {
+                const value = known(session.client) ? session.client :
+                    session.timeline?.find(item => known(item.data?.ClientVersion))?.data.ClientVersion;
+                if (!value) continue;
+                const client = value.trim();
+                counts[client] = (counts[client] || 0) + 1;
+            }
+            renderBars('sshClientBars', counts, 'cyan', 'Client');
         }
 
         function renderBars(targetId, data, color = 'cyan', prefix = '') {

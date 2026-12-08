@@ -462,6 +462,8 @@
             font-size: 0.9rem;
         }
 
+        #sshClientBars summary { cursor: pointer; overflow-wrap: anywhere; }
+        #sshClientBars details p { margin: .5em 0; }
         .bar-track {
             height: 10px;
             background: #0b1117;
@@ -1889,7 +1891,7 @@
                     </div>
                     <div class="panel">
                         <h3>SSH Clients</h3>
-                        <p class="muted">Sessions by client-reported identification string in the retained SSH logs. Sessions without a client identifier are excluded.</p>
+                        <p class="muted">Select an identifier to learn what it usually means. Counts are retained sessions, not unique devices. Banners are self-reported; they do not prove who connected or why.</p>
                         <div class="bars" id="sshClientBars"></div>
                     </div>
                 </section>
@@ -5572,10 +5574,25 @@
                 const client = value.trim();
                 counts[client] = (counts[client] || 0) + 1;
             }
-            renderBars('sshClientBars', counts, 'cyan', 'Client');
+            renderBars('sshClientBars', counts, 'cyan', 'Client', describeSshClient);
         }
 
-        function renderBars(targetId, data, color = 'cyan', prefix = '') {
+        function describeSshClient(raw) {
+            if (/^[A-Z]+ \S+ HTTP\/\d/.test(raw)) return 'An HTTP request reached the SSH port. This is not an SSH client ID; it may be a web probe or a connection to the wrong port.';
+            if (raw.startsWith('\x16\x03')) return 'These bytes resemble the start of a TLS handshake, not an SSH identification string. A probe may have been checking which protocol this port speaks.';
+            const id = raw.match(/^SSH-[\d.]+-(\S+)/i)?.[1] || '';
+            if (/^Go$/i.test(id)) return 'Go is the default identification used by the Go SSH library. It is common in automated tools, but interactive applications use it too. The string does not name the program.';
+            if (/^(Nmap-SSH[12]-Hostkey|OpenSSH-keyscan)$/i.test(id)) return 'This identifier names a host-key collection tool. Such tools read the server’s public SSH key, often for inventory or scanning, without needing an interactive login.';
+            if (/^(ZGrab|Fingerprintx)(?:-|$)/i.test(id)) return 'This identifier names a service scanner. Its usual job is to identify the protocol or collect handshake metadata, rather than open a terminal.';
+            if (/^OpenSSH_for_Windows(?:_|$)/i.test(id)) return 'This identifies the Windows build of OpenSSH, the ssh command available from PowerShell, Command Prompt, or Windows Terminal. A script can run the same command.';
+            if (/^OpenSSH(?:_|$)/i.test(id)) return 'OpenSSH is the standard command-line SSH client on many systems. People use it for terminal logins and scripts use it for unattended jobs. A distribution suffix describes the advertised build, not necessarily the host OS.';
+            if (/^PuTTY(?:_|$)/i.test(id)) return 'PuTTY is an SSH client commonly used for interactive terminal sessions on Windows. Related command-line tools can also be scripted, so this is not proof of a person at a keyboard.';
+            if (/^AsyncSSH(?:_|$)/i.test(id)) return 'AsyncSSH is a Python library for SSH applications. It fits automation such as running jobs across hosts, but can also power an interactive client.';
+            if (/^libssh2?(?:_|$)/i.test(id)) return 'This identifies an SSH library embedded in another program, not a particular terminal. File-transfer clients, administration tools, and automated jobs can all use it.';
+            return 'No specific client profile is known for this identifier. The string alone does not establish the software, operating system, or whether the session was automated.';
+        }
+
+        function renderBars(targetId, data, color = 'cyan', prefix = '', describe = null) {
             const target = document.getElementById(targetId);
             if (!target) return;
             const entries = Object.entries(data || {}).sort((a, b) => b[1] - a[1]);
@@ -5586,7 +5603,7 @@
             const max = Math.max(...entries.map(([, value]) => value), 1);
             target.innerHTML = entries.map(([key, value]) => `
                 <div class="bar-row">
-                    <div>${escapeHtml(prefix ? `${prefix}: ${key}` : key)}</div>
+                    <div>${describe ? `<details><summary>${escapeHtml(`${prefix}: ${key.replace(/[\x00-\x1f\x7f]/g, c => '\\x' + c.charCodeAt(0).toString(16).padStart(2, '0'))}`)}</summary><p class="muted">${escapeHtml(describe(key))}</p></details>` : escapeHtml(prefix ? `${prefix}: ${key}` : key)}</div>
                     <div class="bar-track"><div class="bar-fill" style="width:${Math.max(4, value / max * 100)}%;"></div></div>
                     <strong>${fmt.format(value)}</strong>
                 </div>

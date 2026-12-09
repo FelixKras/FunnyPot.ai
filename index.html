@@ -2267,7 +2267,7 @@
                 RemoteEndpoint: remoteEndpoint,
                 RemoteIp: sourceIp,
                 Username: raw.Username || sessionFallback?.username || 'unknown',
-                ClientVersion: raw.ClientVersion || sessionFallback?.client || 'unknown',
+                ClientVersion: recordedSshClient(raw.ClientVersion) || recordedSshClient(sessionFallback?.client) || 'unknown',
                 SshBanner: raw.SshBanner || sessionFallback?.sshBanner || '',
                 DeliveryChannel: raw.DeliveryChannel || (source.includes('pty') ? 'pty' : 'exec'),
                 CommandText: raw.CommandText || raw.Command || raw.Url || '',
@@ -2651,6 +2651,7 @@
                     <div class="exchange-story-title">What Happened</div>
                     <div class="exchange-story-body">
                         Attacker <strong>${escapeHtml(whoSent)}</strong> (${escapeHtml(item.ClientVersion || 'SSH client')}) ${escapeHtml(deliveryMethod.toLowerCase())}.
+                        <p class="muted">${escapeHtml(explainSshClient(item.ClientVersion))}</p>
                         FunnyPot intercepted the transfer, simulated a believable shell outcome to keep the attacker engaged, and locked the file in non-executable quarantine (<code>0400</code>) for static analysis.
                     </div>
                 </div>
@@ -2991,7 +2992,7 @@
                         shellSessionId: shellStart?.channelId || '',
                         remote: s.RemoteEndpoint || s.RemoteIp || 'unknown',
                         username: s.Username || 'unknown',
-                        client: s.ClientVersion || 'unknown',
+                        client: recordedSshClient(s.ClientVersion) || timeline.map(item => recordedSshClient(item.data?.ClientVersion)).find(Boolean) || s.ClientVersion || 'unknown',
                         sshBanner: s.SshBanner || '',
                         startedAt: s.StartedAt,
                         endedAt: s.EndedAt,
@@ -3768,14 +3769,12 @@
         }
 
         function explainSshClient(clientBanner) {
-            const c = String(clientBanner || 'unknown');
-            const lower = c.toLowerCase();
-            if (lower.includes('ssh-2.0-go')) return 'Go standard crypto/ssh client — commonly used by automated botnets, cloud credential stuffers, and compiled Go intrusion tooling.';
-            if (lower.includes('paramiko')) return 'Python Paramiko SSH library — frequently used by scripted scanners, automation frameworks, or LLM-driven offensive harnesses.';
-            if (lower.includes('libssh')) return 'libssh native C library — common in high-speed brute-force scanners and embedded botnet loaders.';
-            if (lower.includes('openssh')) return 'Standard OpenSSH client — can indicate either an interactive human operator or a shell script invoking ssh/scp.';
-            if (lower.includes('putty')) return 'PuTTY Windows SSH client — typically interactive operator tooling or scripted plink sessions.';
-            return 'Observed SSH client identification string sent during the protocol handshake.';
+            const client = recordedSshClient(clientBanner);
+            return client ? describeSshClient(client) : 'No SSH client identifier was recorded for this session.';
+        }
+
+        function recordedSshClient(value) {
+            return typeof value === 'string' && /^SSH-\d+\.\d+-\S/i.test(value.trim()) ? value.trim() : '';
         }
 
         function explainStagingPath(pathText) {
@@ -5139,7 +5138,7 @@
 
             const vitals = [
                 ['SOURCE & GEOGRAPHY', session.remote, countryLabel],
-                ['SSH CLIENT & AUTH', session.client || session.sshBanner || 'SSH-2.0', `User: ${session.username} · ${session.authAttempts.length} tries (TTC ${formatDurationMs(session.timeToCompromiseMs)})`],
+                ['SSH CLIENT & AUTH', recordedSshClient(session.client) || 'Not recorded', `${explainSshClient(session.client)} User: ${session.username} · ${session.authAttempts.length} tries (TTC ${formatDurationMs(session.timeToCompromiseMs)})`],
                 ['KEYSTROKE BIOMETRICS', `${avgChunks} chunks / cmd`, `${totalEdits} backspace edits · ${ (session.commands[0]?.DeliveryChannel || 'pty').toUpperCase() } channel`],
                 ['THINK-TIME CADENCE', `${formatDurationMs(timing.medianMs)} median Δ`, `First cmd: ${formatDurationMs(timing.firstCommandDelayMs)} · Rapid: ${formatTimingShare(timing.rapidShare, timing.sampleCount)}`],
                 ['CACHE & TOKEN ECONOMY', `${cachePct}% Cache Hit`, `${fmt.format(totalTokens)} LLM tokens · Models: ${summarizeModels(session)}`],
@@ -5588,6 +5587,7 @@
             if (/^OpenSSH(?:_|$)/i.test(id)) return 'OpenSSH is the standard command-line SSH client on many systems. People use it for terminal logins and scripts use it for unattended jobs. A distribution suffix describes the advertised build, not necessarily the host OS.';
             if (/^PuTTY(?:_|$)/i.test(id)) return 'PuTTY is an SSH client commonly used for interactive terminal sessions on Windows. Related command-line tools can also be scripted, so this is not proof of a person at a keyboard.';
             if (/^AsyncSSH(?:_|$)/i.test(id)) return 'AsyncSSH is a Python library for SSH applications. It fits automation such as running jobs across hosts, but can also power an interactive client.';
+            if (/^Paramiko(?:_|$)/i.test(id)) return 'Paramiko is a Python SSH library used by scripts and applications for remote commands and file transfers. The identifier does not name the application using it.';
             if (/^libssh2?(?:_|$)/i.test(id)) return 'This identifies an SSH library embedded in another program, not a particular terminal. File-transfer clients, administration tools, and automated jobs can all use it.';
             return 'No specific client profile is known for this identifier. The string alone does not establish the software, operating system, or whether the session was automated.';
         }

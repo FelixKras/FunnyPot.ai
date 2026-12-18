@@ -1,5 +1,188 @@
 [
   {
+    "SessionId": "98508f5300184a48",
+    "StartedAt": "2026-12-18T17:53:25.3702438Z",
+    "EndedAt": "2026-12-18T17:53:30.3697228Z",
+    "DurationSeconds": 5,
+    "RemoteEndpoint": "43.224.227.245:64246",
+    "RemoteIp": "43.224.227.245",
+    "Username": "root",
+    "ClientVersion": "SSH-2.0-Go",
+    "SshBanner": "SSH-2.0-OpenSSH_for_Windows_8.1",
+    "AuthAccepted": true,
+    "AuthAttempts": [
+      {
+        "Username": "root",
+        "Password": "Vietnam",
+        "AuthMethod": "password",
+        "ConnectionAttemptNumber": 4,
+        "Accepted": true,
+        "AcceptanceReason": "harvest_threshold",
+        "Timestamp": "2026-12-18T17:53:27.9715829Z"
+      }
+    ],
+    "Timeline": [
+      {
+        "Timestamp": "2026-12-18T17:53:25.3702438Z",
+        "Event": "session_start",
+        "Sequence": 1,
+        "Data": {
+          "RemoteEndpoint": "43.224.227.245:64246",
+          "ClientVersion": "pending",
+          "SshBanner": "SSH-2.0-OpenSSH_for_Windows_8.1",
+          "State": "ConnectionAccepted"
+        }
+      },
+      {
+        "Timestamp": "2026-12-18T17:53:27.9715829Z",
+        "Event": "auth_attempt",
+        "Sequence": 2,
+        "Data": {
+          "RemoteEndpoint": "43.224.227.245:64246",
+          "Username": "root",
+          "AuthMethod": "password",
+          "Password": "Vietnam",
+          "ConnectionAttemptNumber": 4,
+          "Accepted": true,
+          "AcceptanceReason": "harvest_threshold"
+        }
+      },
+      {
+        "Timestamp": "2026-12-18T17:53:29.7129805Z",
+        "Event": "shell_session_start",
+        "Sequence": 3,
+        "ChannelId": "84e70532-fd50-4e69-b24c-6f9c94877ec3",
+        "Data": {
+          "RemoteEndpoint": "43.224.227.245:64246",
+          "Username": "root",
+          "ClientVersion": "SSH-2.0-Go",
+          "SshBanner": "SSH-2.0-OpenSSH_for_Windows_8.1",
+          "State": "ExecOpened",
+          "DurationSeconds": 4.3427367,
+          "TimeToCompromiseMs": 4342
+        }
+      },
+      {
+        "Timestamp": "2026-12-18T17:53:29.7437687Z",
+        "Event": "command",
+        "Sequence": 4,
+        "ChannelId": "84e70532-fd50-4e69-b24c-6f9c94877ec3",
+        "ExchangeId": "98508f5300184a48:000001",
+        "Data": {
+          "RemoteEndpoint": "43.224.227.245:64246",
+          "Username": "root",
+          "MessageNumber": 1,
+          "ShellMessageNumber": 1,
+          "Command": "echo \u0022TEST\u0022; echo -n \u0022System :\u0022; lsb_release -d | awk -F\u0027:\u0027 \u0027{print \u0022 \u0022$2}\u0027; echo -n \u0022Apt : \u0022; which apt; echo -n \u0022Cpu speed :\u0022; cat /proc/cpuinfo | grep \u0027cpu MHz\u0027 | uniq | awk -F: \u0027{printf \u0022 %.3f\\n\u0022, $2}\u0027; echo -n \u0022Cpu count : \u0022; nproc; echo -n \u0022Memory : \u0022; free -h | awk \u0027/Mem:/ {print $2}\u0027",
+          "CommandSequenceLatencyMs": 30,
+          "ActorAutomationHint": "scripted",
+          "DeliveryChannel": "exec",
+          "SemanticComplexity": 96,
+          "MitreAttackTechniques": [
+            "Execution"
+          ]
+        }
+      },
+      {
+        "Timestamp": "2026-12-18T17:53:29.7827556Z",
+        "Event": "command_result",
+        "Sequence": 5,
+        "ChannelId": "84e70532-fd50-4e69-b24c-6f9c94877ec3",
+        "ExchangeId": "98508f5300184a48:000001",
+        "Data": {
+          "RemoteEndpoint": "43.224.227.245:64246",
+          "Username": "root",
+          "MessageNumber": 1,
+          "ShellMessageNumber": 1,
+          "Command": "echo \u0022TEST\u0022; echo -n \u0022System :\u0022; lsb_release -d | awk -F\u0027:\u0027 \u0027{print \u0022 \u0022$2}\u0027; echo -n \u0022Apt : \u0022; which apt; echo -n \u0022Cpu speed :\u0022; cat /proc/cpuinfo | grep \u0027cpu MHz\u0027 | uniq | awk -F: \u0027{printf \u0022 %.3f\\n\u0022, $2}\u0027; echo -n \u0022Cpu count : \u0022; nproc; echo -n \u0022Memory : \u0022; free -h | awk \u0027/Mem:/ {print $2}\u0027",
+          "Response": "TEST\r\nSystem : \tOmegaBlack Compute OS 6.0\r\nApt : /usr/bin/apt\r\nCpu speed : 2500.000\r\nCpu count : 96\r\nMemory : 251G",
+          "LlmModel": "openai/gpt-6.1-terra",
+          "ResponseSource": "cache",
+          "FailedCommand": false,
+          "ResponseDurationMs": 1,
+          "TuringMultiplier": 0.2
+        }
+      },
+      {
+        "Timestamp": "2026-12-18T17:53:29.8167282Z",
+        "Event": "shell_session_end",
+        "Sequence": 6,
+        "ChannelId": "84e70532-fd50-4e69-b24c-6f9c94877ec3",
+        "Data": {
+          "RemoteEndpoint": "43.224.227.245:64246",
+          "Username": "root",
+          "ClientVersion": "SSH-2.0-Go",
+          "SshBanner": "SSH-2.0-OpenSSH_for_Windows_8.1",
+          "State": "ExecCompleted",
+          "DurationSeconds": 4.4464853
+        }
+      },
+      {
+        "Timestamp": "2026-12-18T17:53:30.3697228Z",
+        "Event": "session_end",
+        "Sequence": 7,
+        "Data": {
+          "RemoteEndpoint": "43.224.227.245:64246",
+          "ClientVersion": "SSH-2.0-Go",
+          "SshBanner": "SSH-2.0-OpenSSH_for_Windows_8.1",
+          "State": "Disconnected",
+          "DurationSeconds": 4.9994791
+        }
+      }
+    ],
+    "ShellOpened": true,
+    "TimeToCompromiseMs": 4342,
+    "CommandCount": 1,
+    "Commands": [
+      {
+        "Sequence": 4,
+        "ChannelId": "84e70532-fd50-4e69-b24c-6f9c94877ec3",
+        "ExchangeId": "98508f5300184a48:000001",
+        "MessageNumber": 1,
+        "ShellMessageNumber": 1,
+        "Command": "echo \u0022TEST\u0022; echo -n \u0022System :\u0022; lsb_release -d | awk -F\u0027:\u0027 \u0027{print \u0022 \u0022$2}\u0027; echo -n \u0022Apt : \u0022; which apt; echo -n \u0022Cpu speed :\u0022; cat /proc/cpuinfo | grep \u0027cpu MHz\u0027 | uniq | awk -F: \u0027{printf \u0022 %.3f\\n\u0022, $2}\u0027; echo -n \u0022Cpu count : \u0022; nproc; echo -n \u0022Memory : \u0022; free -h | awk \u0027/Mem:/ {print $2}\u0027",
+        "Timestamp": "2026-12-18T17:53:29.7437687Z",
+        "CommandSequenceLatencyMs": 30,
+        "ActorAutomationHint": "scripted",
+        "DeliveryChannel": "exec",
+        "DiscoveryDepthScore": 0,
+        "PersistenceVector": "none",
+        "PayloadUrls": [],
+        "EgressTargets": [],
+        "TunnelingIntent": "none",
+        "PersonaBreakoutAttempt": false,
+        "ReconnaissanceProbe": "none",
+        "SemanticComplexity": 96,
+        "AssetValuePerceptionScore": 0,
+        "HasResponse": true,
+        "ResponseTimestamp": "2026-12-18T17:53:29.7827556Z",
+        "Response": "TEST\r\nSystem : \tOmegaBlack Compute OS 6.0\r\nApt : /usr/bin/apt\r\nCpu speed : 2500.000\r\nCpu count : 96\r\nMemory : 251G",
+        "ResponseDurationMs": 1,
+        "PromptTokens": 0,
+        "CompletionTokens": 0,
+        "BlockedOperation": false,
+        "FailedCommand": false,
+        "LlmModel": "openai/gpt-6.1-terra",
+        "ResponseSource": "cache",
+        "HallucinationFeedback": false,
+        "StandardErrorRatio": 0,
+        "SemanticDrift": 0,
+        "TuringMultiplier": 0.2,
+        "MitreAttackTechniques": [
+          "Execution"
+        ],
+        "MitreTechnique": "T1082 System Information Discovery",
+        "InferredObjective": "Profile host hardware capabilities, CPU cores, RAM, and distribution baseline"
+      }
+    ],
+    "TacticsObserved": [
+      "Execution"
+    ],
+    "PayloadUrls": [],
+    "PersistenceVectors": [],
+    "RiskScore": 22
+  },
+  {
     "SessionId": "1314f9092f484706",
     "StartedAt": "2026-12-18T07:19:30.1450525Z",
     "EndedAt": "2026-12-18T07:19:44.8704409Z",
@@ -1547105,194 +1547288,6 @@
         "AssetValuePerceptionScore": 8,
         "HasResponse": true,
         "ResponseTimestamp": "2026-12-01T11:23:59.6964802Z",
-        "Response": "Linux omegablack 5.15.144-omegablack #1 SMP x86_64",
-        "ResponseDurationMs": 0,
-        "PromptTokens": 0,
-        "CompletionTokens": 0,
-        "BlockedOperation": false,
-        "FailedCommand": false,
-        "LlmModel": "openai/gpt-6.1-terra",
-        "ResponseSource": "cache",
-        "HallucinationFeedback": false,
-        "StandardErrorRatio": 0,
-        "SemanticDrift": 0,
-        "TuringMultiplier": 0.2,
-        "MitreAttackTechniques": [
-          "Execution",
-          "Discovery"
-        ],
-        "MitreTechnique": "T1082 System Information Discovery",
-        "InferredObjective": "Determine Linux kernel version, OS release, and CPU architecture"
-      }
-    ],
-    "TacticsObserved": [
-      "Execution",
-      "Discovery"
-    ],
-    "PayloadUrls": [],
-    "PersistenceVectors": [],
-    "RiskScore": 32
-  },
-  {
-    "SessionId": "24d7516e74b84110",
-    "StartedAt": "2026-12-01T11:23:15.1824784Z",
-    "EndedAt": "2026-12-01T11:23:48.1480742Z",
-    "DurationSeconds": 32.97,
-    "RemoteEndpoint": "77.239.124.44:61368",
-    "RemoteIp": "77.239.124.44",
-    "Username": "minecraft",
-    "ClientVersion": "SSH-2.0-Go",
-    "SshBanner": "SSH-2.0-OpenSSH_7.2p2 Ubuntu",
-    "AuthAccepted": true,
-    "AuthAttempts": [
-      {
-        "Username": "minecraft",
-        "Password": "pass123",
-        "AuthMethod": "password",
-        "ConnectionAttemptNumber": 7,
-        "Accepted": true,
-        "AcceptanceReason": "harvest_threshold",
-        "Timestamp": "2026-12-01T11:23:16.439066Z"
-      }
-    ],
-    "Timeline": [
-      {
-        "Timestamp": "2026-12-01T11:23:15.1824784Z",
-        "Event": "session_start",
-        "Sequence": 1,
-        "Data": {
-          "RemoteEndpoint": "77.239.124.44:61368",
-          "ClientVersion": "pending",
-          "SshBanner": "SSH-2.0-OpenSSH_7.2p2 Ubuntu",
-          "State": "ConnectionAccepted"
-        }
-      },
-      {
-        "Timestamp": "2026-12-01T11:23:16.439066Z",
-        "Event": "auth_attempt",
-        "Sequence": 2,
-        "Data": {
-          "RemoteEndpoint": "77.239.124.44:61368",
-          "Username": "minecraft",
-          "AuthMethod": "password",
-          "Password": "pass123",
-          "ConnectionAttemptNumber": 7,
-          "Accepted": true,
-          "AcceptanceReason": "harvest_threshold"
-        }
-      },
-      {
-        "Timestamp": "2026-12-01T11:23:17.4408977Z",
-        "Event": "shell_session_start",
-        "Sequence": 3,
-        "ChannelId": "0a8f63ce-05e6-4d24-b19c-3c5331640e6e",
-        "Data": {
-          "RemoteEndpoint": "77.239.124.44:61368",
-          "Username": "minecraft",
-          "ClientVersion": "SSH-2.0-Go",
-          "SshBanner": "SSH-2.0-OpenSSH_7.2p2 Ubuntu",
-          "State": "ExecOpened",
-          "DurationSeconds": 2.2584193,
-          "TimeToCompromiseMs": 2258
-        }
-      },
-      {
-        "Timestamp": "2026-12-01T11:23:17.4583473Z",
-        "Event": "command",
-        "Sequence": 4,
-        "ChannelId": "0a8f63ce-05e6-4d24-b19c-3c5331640e6e",
-        "ExchangeId": "24d7516e74b84110:000001",
-        "Data": {
-          "RemoteEndpoint": "77.239.124.44:61368",
-          "Username": "minecraft",
-          "MessageNumber": 1,
-          "ShellMessageNumber": 1,
-          "Command": "uname -s -v -n -r -m",
-          "CommandSequenceLatencyMs": 17,
-          "ActorAutomationHint": "scripted",
-          "DeliveryChannel": "exec",
-          "DiscoveryDepthScore": 1,
-          "SemanticComplexity": 6,
-          "AssetValuePerceptionScore": 8,
-          "MitreAttackTechniques": [
-            "Execution",
-            "Discovery"
-          ]
-        }
-      },
-      {
-        "Timestamp": "2026-12-01T11:23:17.4654214Z",
-        "Event": "command_result",
-        "Sequence": 5,
-        "ChannelId": "0a8f63ce-05e6-4d24-b19c-3c5331640e6e",
-        "ExchangeId": "24d7516e74b84110:000001",
-        "Data": {
-          "RemoteEndpoint": "77.239.124.44:61368",
-          "Username": "minecraft",
-          "MessageNumber": 1,
-          "ShellMessageNumber": 1,
-          "Command": "uname -s -v -n -r -m",
-          "Response": "Linux omegablack 5.15.144-omegablack #1 SMP x86_64",
-          "LlmModel": "openai/gpt-6.1-terra",
-          "ResponseSource": "cache",
-          "FailedCommand": false,
-          "ResponseDurationMs": 0,
-          "TuringMultiplier": 0.2
-        }
-      },
-      {
-        "Timestamp": "2026-12-01T11:23:17.4730772Z",
-        "Event": "shell_session_end",
-        "Sequence": 6,
-        "ChannelId": "0a8f63ce-05e6-4d24-b19c-3c5331640e6e",
-        "Data": {
-          "RemoteEndpoint": "77.239.124.44:61368",
-          "Username": "minecraft",
-          "ClientVersion": "SSH-2.0-Go",
-          "SshBanner": "SSH-2.0-OpenSSH_7.2p2 Ubuntu",
-          "State": "ExecCompleted",
-          "DurationSeconds": 2.2905993
-        }
-      },
-      {
-        "Timestamp": "2026-12-01T11:23:48.1480742Z",
-        "Event": "session_end",
-        "Sequence": 7,
-        "Data": {
-          "RemoteEndpoint": "77.239.124.44:61368",
-          "ClientVersion": "SSH-2.0-Go",
-          "SshBanner": "SSH-2.0-OpenSSH_7.2p2 Ubuntu",
-          "State": "Disconnected",
-          "DurationSeconds": 32.965596
-        }
-      }
-    ],
-    "ShellOpened": true,
-    "TimeToCompromiseMs": 2258,
-    "CommandCount": 1,
-    "Commands": [
-      {
-        "Sequence": 4,
-        "ChannelId": "0a8f63ce-05e6-4d24-b19c-3c5331640e6e",
-        "ExchangeId": "24d7516e74b84110:000001",
-        "MessageNumber": 1,
-        "ShellMessageNumber": 1,
-        "Command": "uname -s -v -n -r -m",
-        "Timestamp": "2026-12-01T11:23:17.4583473Z",
-        "CommandSequenceLatencyMs": 17,
-        "ActorAutomationHint": "scripted",
-        "DeliveryChannel": "exec",
-        "DiscoveryDepthScore": 1,
-        "PersistenceVector": "none",
-        "PayloadUrls": [],
-        "EgressTargets": [],
-        "TunnelingIntent": "none",
-        "PersonaBreakoutAttempt": false,
-        "ReconnaissanceProbe": "none",
-        "SemanticComplexity": 6,
-        "AssetValuePerceptionScore": 8,
-        "HasResponse": true,
-        "ResponseTimestamp": "2026-12-01T11:23:17.4654214Z",
         "Response": "Linux omegablack 5.15.144-omegablack #1 SMP x86_64",
         "ResponseDurationMs": 0,
         "PromptTokens": 0,

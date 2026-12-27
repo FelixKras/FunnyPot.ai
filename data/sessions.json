@@ -1,5 +1,1141 @@
 [
   {
+    "SessionId": "d654bf3f80bc4a64",
+    "StartedAt": "2026-12-27T01:33:27.6023261Z",
+    "EndedAt": "2026-12-27T01:33:36.3021163Z",
+    "DurationSeconds": 8.7,
+    "RemoteEndpoint": "67.60.36.204:41162",
+    "RemoteIp": "67.60.36.204",
+    "Username": "root",
+    "ClientVersion": "SSH-2.0-libssh2_1.11.0",
+    "SshBanner": "SSH-2.0-OpenSSH_7.2p2 Ubuntu",
+    "AuthAccepted": true,
+    "AuthAttempts": [
+      {
+        "Username": "root",
+        "Password": "root",
+        "AuthMethod": "password",
+        "ConnectionAttemptNumber": 1,
+        "Accepted": false,
+        "AcceptanceReason": "rejected",
+        "Timestamp": "2026-12-27T01:33:28.8053447Z"
+      },
+      {
+        "Username": "root",
+        "Password": "admin",
+        "AuthMethod": "password",
+        "ConnectionAttemptNumber": 2,
+        "Accepted": false,
+        "AcceptanceReason": "rejected",
+        "Timestamp": "2026-12-27T01:33:29.036303Z"
+      },
+      {
+        "Username": "root",
+        "Password": "123456",
+        "AuthMethod": "password",
+        "ConnectionAttemptNumber": 3,
+        "Accepted": true,
+        "AcceptanceReason": "harvest_threshold",
+        "Timestamp": "2026-12-27T01:33:29.3115552Z"
+      }
+    ],
+    "Timeline": [
+      {
+        "Timestamp": "2026-12-27T01:33:27.6023261Z",
+        "Event": "session_start",
+        "Sequence": 1,
+        "Data": {
+          "RemoteEndpoint": "67.60.36.204:41162",
+          "ClientVersion": "pending",
+          "SshBanner": "SSH-2.0-OpenSSH_7.2p2 Ubuntu",
+          "State": "ConnectionAccepted"
+        }
+      },
+      {
+        "Timestamp": "2026-12-27T01:33:28.8053447Z",
+        "Event": "auth_attempt",
+        "Sequence": 2,
+        "Data": {
+          "RemoteEndpoint": "67.60.36.204:41162",
+          "Username": "root",
+          "AuthMethod": "password",
+          "Password": "root",
+          "ConnectionAttemptNumber": 1,
+          "Accepted": false,
+          "AcceptanceReason": "rejected"
+        }
+      },
+      {
+        "Timestamp": "2026-12-27T01:33:29.036303Z",
+        "Event": "auth_attempt",
+        "Sequence": 3,
+        "Data": {
+          "RemoteEndpoint": "67.60.36.204:41162",
+          "Username": "root",
+          "AuthMethod": "password",
+          "Password": "admin",
+          "ConnectionAttemptNumber": 2,
+          "Accepted": false,
+          "AcceptanceReason": "rejected"
+        }
+      },
+      {
+        "Timestamp": "2026-12-27T01:33:29.3115552Z",
+        "Event": "auth_attempt",
+        "Sequence": 4,
+        "Data": {
+          "RemoteEndpoint": "67.60.36.204:41162",
+          "Username": "root",
+          "AuthMethod": "password",
+          "Password": "123456",
+          "ConnectionAttemptNumber": 3,
+          "Accepted": true,
+          "AcceptanceReason": "harvest_threshold"
+        }
+      },
+      {
+        "Timestamp": "2026-12-27T01:33:29.7678904Z",
+        "Event": "shell_session_start",
+        "Sequence": 5,
+        "ChannelId": "940b16bd-ed69-4abd-94ac-883880ce9cdb",
+        "Data": {
+          "RemoteEndpoint": "67.60.36.204:41162",
+          "Username": "root",
+          "ClientVersion": "SSH-2.0-libssh2_1.11.0",
+          "SshBanner": "SSH-2.0-OpenSSH_7.2p2 Ubuntu",
+          "State": "ExecOpened",
+          "DurationSeconds": 2.1655643,
+          "TimeToCompromiseMs": 2165
+        }
+      },
+      {
+        "Timestamp": "2026-12-27T01:33:29.7880221Z",
+        "Event": "command",
+        "Sequence": 6,
+        "ChannelId": "940b16bd-ed69-4abd-94ac-883880ce9cdb",
+        "ExchangeId": "d654bf3f80bc4a64:000001",
+        "Data": {
+          "RemoteEndpoint": "67.60.36.204:41162",
+          "Username": "root",
+          "MessageNumber": 1,
+          "ShellMessageNumber": 1,
+          "Command": "/ip cloud print",
+          "CommandSequenceLatencyMs": 20,
+          "ActorAutomationHint": "scripted",
+          "DeliveryChannel": "exec",
+          "ReconnaissanceProbe": "mikrotik_routeros_probe",
+          "SemanticComplexity": 3,
+          "MitreAttackTechniques": [
+            "Execution",
+            "Reconnaissance"
+          ]
+        }
+      },
+      {
+        "Timestamp": "2026-12-27T01:33:29.7887224Z",
+        "Event": "command_result",
+        "Sequence": 7,
+        "ChannelId": "940b16bd-ed69-4abd-94ac-883880ce9cdb",
+        "ExchangeId": "d654bf3f80bc4a64:000001",
+        "Data": {
+          "RemoteEndpoint": "67.60.36.204:41162",
+          "Username": "root",
+          "MessageNumber": 1,
+          "ShellMessageNumber": 1,
+          "Command": "/ip cloud print",
+          "Response": "bash: /ip: No such file or directory",
+          "LlmModel": "openai/gpt-6.1-terra",
+          "ResponseSource": "cache",
+          "FailedCommand": true,
+          "ResponseDurationMs": 0,
+          "StandardErrorRatio": 1,
+          "TuringMultiplier": 0.2
+        }
+      },
+      {
+        "Timestamp": "2026-12-27T01:33:29.8284546Z",
+        "Event": "shell_session_end",
+        "Sequence": 8,
+        "ChannelId": "940b16bd-ed69-4abd-94ac-883880ce9cdb",
+        "Data": {
+          "RemoteEndpoint": "67.60.36.204:41162",
+          "Username": "root",
+          "ClientVersion": "SSH-2.0-libssh2_1.11.0",
+          "SshBanner": "SSH-2.0-OpenSSH_7.2p2 Ubuntu",
+          "State": "ExecCompleted",
+          "DurationSeconds": 2.2261313
+        }
+      },
+      {
+        "Timestamp": "2026-12-27T01:33:30.5560845Z",
+        "Event": "shell_session_start",
+        "Sequence": 9,
+        "ChannelId": "bd703a1b-67e2-469e-873e-275ebaea7198",
+        "Data": {
+          "RemoteEndpoint": "67.60.36.204:41162",
+          "Username": "root",
+          "ClientVersion": "SSH-2.0-libssh2_1.11.0",
+          "SshBanner": "SSH-2.0-OpenSSH_7.2p2 Ubuntu",
+          "State": "ExecOpened",
+          "DurationSeconds": 2.9537584,
+          "TimeToCompromiseMs": 2953
+        }
+      },
+      {
+        "Timestamp": "2026-12-27T01:33:30.578676Z",
+        "Event": "command",
+        "Sequence": 10,
+        "ChannelId": "bd703a1b-67e2-469e-873e-275ebaea7198",
+        "ExchangeId": "d654bf3f80bc4a64:000002",
+        "Data": {
+          "RemoteEndpoint": "67.60.36.204:41162",
+          "Username": "root",
+          "MessageNumber": 2,
+          "ShellMessageNumber": 1,
+          "Command": "ifconfig",
+          "CommandSequenceLatencyMs": 22,
+          "ActorAutomationHint": "scripted",
+          "DeliveryChannel": "exec",
+          "DiscoveryDepthScore": 1,
+          "SemanticComplexity": 1,
+          "AssetValuePerceptionScore": 8,
+          "MitreAttackTechniques": [
+            "Execution",
+            "Discovery"
+          ]
+        }
+      },
+      {
+        "Timestamp": "2026-12-27T01:33:30.6058188Z",
+        "Event": "command_result",
+        "Sequence": 11,
+        "ChannelId": "bd703a1b-67e2-469e-873e-275ebaea7198",
+        "ExchangeId": "d654bf3f80bc4a64:000002",
+        "Data": {
+          "RemoteEndpoint": "67.60.36.204:41162",
+          "Username": "root",
+          "MessageNumber": 2,
+          "ShellMessageNumber": 1,
+          "Command": "ifconfig",
+          "Response": "eth0      Link encap:Ethernet  HWaddr 00:25:90:ab:42:10\r\n          inet addr:10.10.20.15  Bcast:10.10.20.255  Mask:255.255.255.0\r\n          inet6 addr: fe80::225:90ff:feab:4210/64 Scope:Link\r\n          UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1\r\n          RX packets:125487362 errors:0 dropped:0 overruns:0 frame:0\r\n          TX packets:98421753 errors:0 dropped:0 overruns:0 carrier:0\r\n          collisions:0 txqueuelen:1000\r\n          RX bytes:184723681904 (172.0 GiB)  TX bytes:127384926512 (118.6 GiB)\r\n\r\nlo        Link encap:Local Loopback\r\n          inet addr:127.0.0.1  Mask:255.0.0.0\r\n          inet6 addr: ::1/128 Scope:Host\r\n          UP LOOPBACK RUNNING  MTU:65536  Metric:1\r\n          RX packets:4382910 errors:0 dropped:0 overruns:0 frame:0\r\n          TX packets:4382910 errors:0 dropped:0 overruns:0 carrier:0\r\n          collisions:0 txqueuelen:1000\r\n          RX bytes:912847362 (870.5 MiB)  TX bytes:912847362 (870.5 MiB)",
+          "LlmModel": "openai/gpt-6.1-terra",
+          "ResponseSource": "cache",
+          "FailedCommand": false,
+          "ResponseDurationMs": 0,
+          "TuringMultiplier": 0.2
+        }
+      },
+      {
+        "Timestamp": "2026-12-27T01:33:30.6061324Z",
+        "Event": "shell_session_end",
+        "Sequence": 12,
+        "ChannelId": "bd703a1b-67e2-469e-873e-275ebaea7198",
+        "Data": {
+          "RemoteEndpoint": "67.60.36.204:41162",
+          "Username": "root",
+          "ClientVersion": "SSH-2.0-libssh2_1.11.0",
+          "SshBanner": "SSH-2.0-OpenSSH_7.2p2 Ubuntu",
+          "State": "ExecCompleted",
+          "DurationSeconds": 3.0038086
+        }
+      },
+      {
+        "Timestamp": "2026-12-27T01:33:31.3639028Z",
+        "Event": "shell_session_start",
+        "Sequence": 13,
+        "ChannelId": "432b5d20-e672-4986-9bf8-25f92d2fed0e",
+        "Data": {
+          "RemoteEndpoint": "67.60.36.204:41162",
+          "Username": "root",
+          "ClientVersion": "SSH-2.0-libssh2_1.11.0",
+          "SshBanner": "SSH-2.0-OpenSSH_7.2p2 Ubuntu",
+          "State": "ExecOpened",
+          "DurationSeconds": 3.7615767,
+          "TimeToCompromiseMs": 3761
+        }
+      },
+      {
+        "Timestamp": "2026-12-27T01:33:31.3837609Z",
+        "Event": "command",
+        "Sequence": 14,
+        "ChannelId": "432b5d20-e672-4986-9bf8-25f92d2fed0e",
+        "ExchangeId": "d654bf3f80bc4a64:000003",
+        "Data": {
+          "RemoteEndpoint": "67.60.36.204:41162",
+          "Username": "root",
+          "MessageNumber": 3,
+          "ShellMessageNumber": 1,
+          "Command": "uname -a",
+          "CommandSequenceLatencyMs": 19,
+          "ActorAutomationHint": "scripted",
+          "DeliveryChannel": "exec",
+          "DiscoveryDepthScore": 1,
+          "SemanticComplexity": 2,
+          "AssetValuePerceptionScore": 8,
+          "MitreAttackTechniques": [
+            "Execution",
+            "Discovery"
+          ]
+        }
+      },
+      {
+        "Timestamp": "2026-12-27T01:33:31.4000616Z",
+        "Event": "command_result",
+        "Sequence": 15,
+        "ChannelId": "432b5d20-e672-4986-9bf8-25f92d2fed0e",
+        "ExchangeId": "d654bf3f80bc4a64:000003",
+        "Data": {
+          "RemoteEndpoint": "67.60.36.204:41162",
+          "Username": "root",
+          "MessageNumber": 3,
+          "ShellMessageNumber": 1,
+          "Command": "uname -a",
+          "Response": "Linux omegablack 5.15.144-omegablack #1 SMP x86_64 GNU/Linux",
+          "LlmModel": "openai/gpt-6.1-terra",
+          "ResponseSource": "cache",
+          "FailedCommand": false,
+          "ResponseDurationMs": 0,
+          "TuringMultiplier": 0.2
+        }
+      },
+      {
+        "Timestamp": "2026-12-27T01:33:31.4257904Z",
+        "Event": "shell_session_end",
+        "Sequence": 16,
+        "ChannelId": "432b5d20-e672-4986-9bf8-25f92d2fed0e",
+        "Data": {
+          "RemoteEndpoint": "67.60.36.204:41162",
+          "Username": "root",
+          "ClientVersion": "SSH-2.0-libssh2_1.11.0",
+          "SshBanner": "SSH-2.0-OpenSSH_7.2p2 Ubuntu",
+          "State": "ExecCompleted",
+          "DurationSeconds": 3.8234675
+        }
+      },
+      {
+        "Timestamp": "2026-12-27T01:33:32.1302665Z",
+        "Event": "shell_session_start",
+        "Sequence": 17,
+        "ChannelId": "7b51154b-6b61-4fee-8164-bd4648eab2b2",
+        "Data": {
+          "RemoteEndpoint": "67.60.36.204:41162",
+          "Username": "root",
+          "ClientVersion": "SSH-2.0-libssh2_1.11.0",
+          "SshBanner": "SSH-2.0-OpenSSH_7.2p2 Ubuntu",
+          "State": "ExecOpened",
+          "DurationSeconds": 4.5279404,
+          "TimeToCompromiseMs": 4527
+        }
+      },
+      {
+        "Timestamp": "2026-12-27T01:33:32.1532552Z",
+        "Event": "command",
+        "Sequence": 18,
+        "ChannelId": "7b51154b-6b61-4fee-8164-bd4648eab2b2",
+        "ExchangeId": "d654bf3f80bc4a64:000004",
+        "Data": {
+          "RemoteEndpoint": "67.60.36.204:41162",
+          "Username": "root",
+          "MessageNumber": 4,
+          "ShellMessageNumber": 1,
+          "Command": "cat /proc/cpuinfo",
+          "CommandSequenceLatencyMs": 22,
+          "ActorAutomationHint": "scripted",
+          "DeliveryChannel": "exec",
+          "SemanticComplexity": 2,
+          "MitreAttackTechniques": [
+            "Execution"
+          ]
+        }
+      },
+      {
+        "Timestamp": "2026-12-27T01:33:32.1717049Z",
+        "Event": "command_result",
+        "Sequence": 19,
+        "ChannelId": "7b51154b-6b61-4fee-8164-bd4648eab2b2",
+        "ExchangeId": "d654bf3f80bc4a64:000004",
+        "Data": {
+          "RemoteEndpoint": "67.60.36.204:41162",
+          "Username": "root",
+          "MessageNumber": 4,
+          "ShellMessageNumber": 1,
+          "Command": "cat /proc/cpuinfo",
+          "Response": "processor\t: 0\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 1\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 2\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 3\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 4\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 5\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 6\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 7\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 8\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 9\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 10\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 11\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 12\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 13\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 14\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 15\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 16\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 17\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 18\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 19\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 20\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 21\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 22\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 23\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 24\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 25\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 26\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 27\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 28\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 29\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 30\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 31\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 32\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 33\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 34\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 35\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 36\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 37\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 38\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 39\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 40\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 41\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 42\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 43\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 44\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 45\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 46\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 47\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 48\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 49\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 50\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 51\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 52\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 53\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 54\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 55\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 56\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 57\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 58\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 59\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 60\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 61\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 62\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 63\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 64\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 65\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 66\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 67\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 68\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 69\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 70\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 71\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 72\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 73\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 74\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 75\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 76\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 77\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 78\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 79\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 80\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 81\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 82\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 83\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 84\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 85\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 86\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 87\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 88\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 89\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 90\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 91\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 92\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 93\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 94\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 95\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz",
+          "LlmModel": "openai/gpt-6.1-terra",
+          "ResponseSource": "cache",
+          "FailedCommand": false,
+          "ResponseDurationMs": 0,
+          "TuringMultiplier": 0.2
+        }
+      },
+      {
+        "Timestamp": "2026-12-27T01:33:32.1890578Z",
+        "Event": "shell_session_end",
+        "Sequence": 20,
+        "ChannelId": "7b51154b-6b61-4fee-8164-bd4648eab2b2",
+        "Data": {
+          "RemoteEndpoint": "67.60.36.204:41162",
+          "Username": "root",
+          "ClientVersion": "SSH-2.0-libssh2_1.11.0",
+          "SshBanner": "SSH-2.0-OpenSSH_7.2p2 Ubuntu",
+          "State": "ExecCompleted",
+          "DurationSeconds": 4.586734
+        }
+      },
+      {
+        "Timestamp": "2026-12-27T01:33:32.9059569Z",
+        "Event": "shell_session_start",
+        "Sequence": 21,
+        "ChannelId": "b4a9c6a8-4f5e-475f-b4cf-903f44469595",
+        "Data": {
+          "RemoteEndpoint": "67.60.36.204:41162",
+          "Username": "root",
+          "ClientVersion": "SSH-2.0-libssh2_1.11.0",
+          "SshBanner": "SSH-2.0-OpenSSH_7.2p2 Ubuntu",
+          "State": "ExecOpened",
+          "DurationSeconds": 5.3036308,
+          "TimeToCompromiseMs": 5303
+        }
+      },
+      {
+        "Timestamp": "2026-12-27T01:33:32.9325034Z",
+        "Event": "command",
+        "Sequence": 22,
+        "ChannelId": "b4a9c6a8-4f5e-475f-b4cf-903f44469595",
+        "ExchangeId": "d654bf3f80bc4a64:000005",
+        "Data": {
+          "RemoteEndpoint": "67.60.36.204:41162",
+          "Username": "root",
+          "MessageNumber": 5,
+          "ShellMessageNumber": 1,
+          "Command": "ps | grep \u0027[Mm]iner\u0027",
+          "CommandSequenceLatencyMs": 26,
+          "ActorAutomationHint": "scripted",
+          "DeliveryChannel": "exec",
+          "DiscoveryDepthScore": 1,
+          "SemanticComplexity": 6,
+          "AssetValuePerceptionScore": 8,
+          "MitreAttackTechniques": [
+            "Execution",
+            "Discovery"
+          ]
+        }
+      },
+      {
+        "Timestamp": "2026-12-27T01:33:32.9477372Z",
+        "Event": "command_result",
+        "Sequence": 23,
+        "ChannelId": "b4a9c6a8-4f5e-475f-b4cf-903f44469595",
+        "ExchangeId": "d654bf3f80bc4a64:000005",
+        "Data": {
+          "RemoteEndpoint": "67.60.36.204:41162",
+          "Username": "root",
+          "MessageNumber": 5,
+          "ShellMessageNumber": 1,
+          "Command": "ps | grep \u0027[Mm]iner\u0027",
+          "Response": "",
+          "LlmModel": "openai/gpt-6.1-terra",
+          "ResponseSource": "cache",
+          "FailedCommand": false,
+          "ResponseDurationMs": 0,
+          "TuringMultiplier": 0.2
+        }
+      },
+      {
+        "Timestamp": "2026-12-27T01:33:32.9649383Z",
+        "Event": "shell_session_end",
+        "Sequence": 24,
+        "ChannelId": "b4a9c6a8-4f5e-475f-b4cf-903f44469595",
+        "Data": {
+          "RemoteEndpoint": "67.60.36.204:41162",
+          "Username": "root",
+          "ClientVersion": "SSH-2.0-libssh2_1.11.0",
+          "SshBanner": "SSH-2.0-OpenSSH_7.2p2 Ubuntu",
+          "State": "ExecCompleted",
+          "DurationSeconds": 5.362615
+        }
+      },
+      {
+        "Timestamp": "2026-12-27T01:33:33.6740172Z",
+        "Event": "shell_session_start",
+        "Sequence": 25,
+        "ChannelId": "e8048cf9-0250-47d2-b3ea-e8ca879b9c6e",
+        "Data": {
+          "RemoteEndpoint": "67.60.36.204:41162",
+          "Username": "root",
+          "ClientVersion": "SSH-2.0-libssh2_1.11.0",
+          "SshBanner": "SSH-2.0-OpenSSH_7.2p2 Ubuntu",
+          "State": "ExecOpened",
+          "DurationSeconds": 6.0716911,
+          "TimeToCompromiseMs": 6071
+        }
+      },
+      {
+        "Timestamp": "2026-12-27T01:33:33.7109143Z",
+        "Event": "command",
+        "Sequence": 26,
+        "ChannelId": "e8048cf9-0250-47d2-b3ea-e8ca879b9c6e",
+        "ExchangeId": "d654bf3f80bc4a64:000006",
+        "Data": {
+          "RemoteEndpoint": "67.60.36.204:41162",
+          "Username": "root",
+          "MessageNumber": 6,
+          "ShellMessageNumber": 1,
+          "Command": "ps -ef | grep \u0027[Mm]iner\u0027",
+          "CommandSequenceLatencyMs": 36,
+          "ActorAutomationHint": "scripted",
+          "DeliveryChannel": "exec",
+          "DiscoveryDepthScore": 1,
+          "SemanticComplexity": 7,
+          "AssetValuePerceptionScore": 8,
+          "MitreAttackTechniques": [
+            "Execution",
+            "Discovery"
+          ]
+        }
+      },
+      {
+        "Timestamp": "2026-12-27T01:33:33.7270753Z",
+        "Event": "command_result",
+        "Sequence": 27,
+        "ChannelId": "e8048cf9-0250-47d2-b3ea-e8ca879b9c6e",
+        "ExchangeId": "d654bf3f80bc4a64:000006",
+        "Data": {
+          "RemoteEndpoint": "67.60.36.204:41162",
+          "Username": "root",
+          "MessageNumber": 6,
+          "ShellMessageNumber": 1,
+          "Command": "ps -ef | grep \u0027[Mm]iner\u0027",
+          "Response": "remote    18432     1  2 Apr09 ?        00:38:17 /tmp/.cache/xmrig --config=/tmp/.cache/miner.json",
+          "LlmModel": "openai/gpt-6.1-terra",
+          "ResponseSource": "cache",
+          "FailedCommand": false,
+          "ResponseDurationMs": 0,
+          "TuringMultiplier": 0.2
+        }
+      },
+      {
+        "Timestamp": "2026-12-27T01:33:33.7273874Z",
+        "Event": "shell_session_end",
+        "Sequence": 28,
+        "ChannelId": "e8048cf9-0250-47d2-b3ea-e8ca879b9c6e",
+        "Data": {
+          "RemoteEndpoint": "67.60.36.204:41162",
+          "Username": "root",
+          "ClientVersion": "SSH-2.0-libssh2_1.11.0",
+          "SshBanner": "SSH-2.0-OpenSSH_7.2p2 Ubuntu",
+          "State": "ExecCompleted",
+          "DurationSeconds": 6.1250629
+        }
+      },
+      {
+        "Timestamp": "2026-12-27T01:33:34.4844103Z",
+        "Event": "shell_session_start",
+        "Sequence": 29,
+        "ChannelId": "479ac415-5509-42e1-8203-ca155327d424",
+        "Data": {
+          "RemoteEndpoint": "67.60.36.204:41162",
+          "Username": "root",
+          "ClientVersion": "SSH-2.0-libssh2_1.11.0",
+          "SshBanner": "SSH-2.0-OpenSSH_7.2p2 Ubuntu",
+          "State": "ExecOpened",
+          "DurationSeconds": 6.8820842,
+          "TimeToCompromiseMs": 6882
+        }
+      },
+      {
+        "Timestamp": "2026-12-27T01:33:34.5071129Z",
+        "Event": "command",
+        "Sequence": 30,
+        "ChannelId": "479ac415-5509-42e1-8203-ca155327d424",
+        "ExchangeId": "d654bf3f80bc4a64:000007",
+        "Data": {
+          "RemoteEndpoint": "67.60.36.204:41162",
+          "Username": "root",
+          "MessageNumber": 7,
+          "ShellMessageNumber": 1,
+          "Command": "ls -la ~/.local/share/TelegramDesktop/tdata /home/*/.local/share/TelegramDesktop/tdata /dev/ttyGSM* /dev/ttyUSB-mod* /var/spool/sms/* /var/log/smsd.log /etc/smsd.conf* /usr/bin/qmuxd /var/qmux_connect_socket /etc/config/simman /dev/modem* /var/config/sms/*",
+          "CommandSequenceLatencyMs": 22,
+          "ActorAutomationHint": "scripted",
+          "DeliveryChannel": "exec",
+          "DiscoveryDepthScore": 1,
+          "SemanticComplexity": 14,
+          "AssetValuePerceptionScore": 8,
+          "MitreAttackTechniques": [
+            "Execution",
+            "Discovery"
+          ]
+        }
+      },
+      {
+        "Timestamp": "2026-12-27T01:33:34.5254522Z",
+        "Event": "command_result",
+        "Sequence": 31,
+        "ChannelId": "479ac415-5509-42e1-8203-ca155327d424",
+        "ExchangeId": "d654bf3f80bc4a64:000007",
+        "Data": {
+          "RemoteEndpoint": "67.60.36.204:41162",
+          "Username": "root",
+          "MessageNumber": 7,
+          "ShellMessageNumber": 1,
+          "Command": "ls -la ~/.local/share/TelegramDesktop/tdata /home/*/.local/share/TelegramDesktop/tdata /dev/ttyGSM* /dev/ttyUSB-mod* /var/spool/sms/* /var/log/smsd.log /etc/smsd.conf* /usr/bin/qmuxd /var/qmux_connect_socket /etc/config/simman /dev/modem* /var/config/sms/*",
+          "Response": "ls: cannot access \u0027/home/secretOps/.local/share/TelegramDesktop/tdata\u0027: Permission denied\r\ncrw-rw---- 1 root dialout  188, 0 Jun  1 08:00 /dev/ttyUSB-mod0\r\ncrw-rw---- 1 root dialout  240, 0 Jun  1 08:00 /dev/ttyGSM0\r\ncrw-rw---- 1 root dialout  188, 0 Jun  1 08:00 /dev/modem0\r\n-rw-r--r-- 1 root root        428 Jun  1 08:00 /etc/config/simman\r\n-rw-r--r-- 1 root root        612 Jun  1 08:00 /etc/smsd.conf\r\n-rwxr-xr-x 1 root root      68224 Jun  1 08:00 /usr/bin/qmuxd\r\nsrwxrwx--- 1 root dialout       0 Jun  1 08:00 /var/qmux_connect_socket\r\n-rw-r----- 1 root adm        1842 Jun  1 08:00 /var/log/smsd.log\r\n-rw-r--r-- 1 root root        248 Jun  1 08:00 /var/config/sms/config\r\n\r\n/home/remote/.local/share/TelegramDesktop/tdata:\r\ntotal 16\r\ndrwx------ 3 remote users 4096 Jun  1 08:00 .\r\ndrwx------ 3 remote users 4096 Jun  1 08:00 ..\r\n-rw------- 1 remote users  512 Jun  1 08:00 key_datas\r\ndrwx------ 2 remote users 4096 Jun  1 08:00 user_data\r\n\r\n/home/remote/.local/share/TelegramDesktop/tdata:\r\ntotal 16\r\ndrwx------ 3 remote users 4096 Jun  1 08:00 .\r\ndrwx------ 3 remote users 4096 Jun  1 08:00 ..\r\n-rw------- 1 remote users  512 Jun  1 08:00 key_datas\r\ndrwx------ 2 remote users 4096 Jun  1 08:00 user_data\r\n\r\n/var/spool/sms/incoming:\r\ntotal 8\r\ndrwxrwx--- 2 root dialout 4096 Jun  1 08:00 .\r\ndrwxr-xr-x 5 root root    4096 Jun  1 08:00 ..\r\n\r\n/var/spool/sms/outgoing:\r\ntotal 8\r\ndrwxrwx--- 2 root dialout 4096 Jun  1 08:00 .\r\ndrwxr-xr-x 5 root root    4096 Jun  1 08:00 ..\r\n\r\n/var/spool/sms/sent:\r\ntotal 8\r\ndrwxrwx--- 2 root dialout 4096 Jun  1 08:00 .\r\ndrwxr-xr-x 5 root root    4096 Jun  1 08:00 ..",
+          "LlmModel": "openai/gpt-6.1-terra",
+          "ResponseSource": "cache",
+          "FailedCommand": true,
+          "ResponseDurationMs": 0,
+          "StandardErrorRatio": 1,
+          "TuringMultiplier": 0.2
+        }
+      },
+      {
+        "Timestamp": "2026-12-27T01:33:34.5405317Z",
+        "Event": "shell_session_end",
+        "Sequence": 32,
+        "ChannelId": "479ac415-5509-42e1-8203-ca155327d424",
+        "Data": {
+          "RemoteEndpoint": "67.60.36.204:41162",
+          "Username": "root",
+          "ClientVersion": "SSH-2.0-libssh2_1.11.0",
+          "SshBanner": "SSH-2.0-OpenSSH_7.2p2 Ubuntu",
+          "State": "ExecCompleted",
+          "DurationSeconds": 6.93822
+        }
+      },
+      {
+        "Timestamp": "2026-12-27T01:33:35.2595862Z",
+        "Event": "shell_session_start",
+        "Sequence": 33,
+        "ChannelId": "f12bd81d-3ec5-4333-88b3-d20fff0ee85c",
+        "Data": {
+          "RemoteEndpoint": "67.60.36.204:41162",
+          "Username": "root",
+          "ClientVersion": "SSH-2.0-libssh2_1.11.0",
+          "SshBanner": "SSH-2.0-OpenSSH_7.2p2 Ubuntu",
+          "State": "ExecOpened",
+          "DurationSeconds": 7.6572601,
+          "TimeToCompromiseMs": 7657
+        }
+      },
+      {
+        "Timestamp": "2026-12-27T01:33:35.281406Z",
+        "Event": "command",
+        "Sequence": 34,
+        "ChannelId": "f12bd81d-3ec5-4333-88b3-d20fff0ee85c",
+        "ExchangeId": "d654bf3f80bc4a64:000008",
+        "Data": {
+          "RemoteEndpoint": "67.60.36.204:41162",
+          "Username": "root",
+          "MessageNumber": 8,
+          "ShellMessageNumber": 1,
+          "Command": "locate D877F783D5D3EF8Cs",
+          "CommandSequenceLatencyMs": 21,
+          "ActorAutomationHint": "scripted",
+          "DeliveryChannel": "exec",
+          "SemanticComplexity": 2,
+          "MitreAttackTechniques": [
+            "Execution"
+          ]
+        }
+      },
+      {
+        "Timestamp": "2026-12-27T01:33:35.2994708Z",
+        "Event": "command_result",
+        "Sequence": 35,
+        "ChannelId": "f12bd81d-3ec5-4333-88b3-d20fff0ee85c",
+        "ExchangeId": "d654bf3f80bc4a64:000008",
+        "Data": {
+          "RemoteEndpoint": "67.60.36.204:41162",
+          "Username": "root",
+          "MessageNumber": 8,
+          "ShellMessageNumber": 1,
+          "Command": "locate D877F783D5D3EF8Cs",
+          "Response": "",
+          "LlmModel": "openai/gpt-6.1-terra",
+          "ResponseSource": "cache",
+          "FailedCommand": false,
+          "ResponseDurationMs": 0,
+          "TuringMultiplier": 0.2
+        }
+      },
+      {
+        "Timestamp": "2026-12-27T01:33:35.3158664Z",
+        "Event": "shell_session_end",
+        "Sequence": 36,
+        "ChannelId": "f12bd81d-3ec5-4333-88b3-d20fff0ee85c",
+        "Data": {
+          "RemoteEndpoint": "67.60.36.204:41162",
+          "Username": "root",
+          "ClientVersion": "SSH-2.0-libssh2_1.11.0",
+          "SshBanner": "SSH-2.0-OpenSSH_7.2p2 Ubuntu",
+          "State": "ExecCompleted",
+          "DurationSeconds": 7.7135425
+        }
+      },
+      {
+        "Timestamp": "2026-12-27T01:33:36.029414Z",
+        "Event": "shell_session_start",
+        "Sequence": 37,
+        "ChannelId": "691fd614-9bcb-41e8-8fcb-059239c98030",
+        "Data": {
+          "RemoteEndpoint": "67.60.36.204:41162",
+          "Username": "root",
+          "ClientVersion": "SSH-2.0-libssh2_1.11.0",
+          "SshBanner": "SSH-2.0-OpenSSH_7.2p2 Ubuntu",
+          "State": "ExecOpened",
+          "DurationSeconds": 8.4270879,
+          "TimeToCompromiseMs": 8427
+        }
+      },
+      {
+        "Timestamp": "2026-12-27T01:33:36.0469642Z",
+        "Event": "command",
+        "Sequence": 38,
+        "ChannelId": "691fd614-9bcb-41e8-8fcb-059239c98030",
+        "ExchangeId": "d654bf3f80bc4a64:000009",
+        "Data": {
+          "RemoteEndpoint": "67.60.36.204:41162",
+          "Username": "root",
+          "MessageNumber": 9,
+          "ShellMessageNumber": 1,
+          "Command": "echo Hi | cat -n",
+          "CommandSequenceLatencyMs": 17,
+          "ActorAutomationHint": "scripted",
+          "DeliveryChannel": "exec",
+          "SemanticComplexity": 7,
+          "MitreAttackTechniques": [
+            "Execution"
+          ]
+        }
+      },
+      {
+        "Timestamp": "2026-12-27T01:33:36.0635273Z",
+        "Event": "command_result",
+        "Sequence": 39,
+        "ChannelId": "691fd614-9bcb-41e8-8fcb-059239c98030",
+        "ExchangeId": "d654bf3f80bc4a64:000009",
+        "Data": {
+          "RemoteEndpoint": "67.60.36.204:41162",
+          "Username": "root",
+          "MessageNumber": 9,
+          "ShellMessageNumber": 1,
+          "Command": "echo Hi | cat -n",
+          "Response": "     1\tHi",
+          "LlmModel": "openai/gpt-6.1-terra",
+          "ResponseSource": "cache",
+          "FailedCommand": false,
+          "ResponseDurationMs": 0,
+          "TuringMultiplier": 0.2
+        }
+      },
+      {
+        "Timestamp": "2026-12-27T01:33:36.0853294Z",
+        "Event": "shell_session_end",
+        "Sequence": 40,
+        "ChannelId": "691fd614-9bcb-41e8-8fcb-059239c98030",
+        "Data": {
+          "RemoteEndpoint": "67.60.36.204:41162",
+          "Username": "root",
+          "ClientVersion": "SSH-2.0-libssh2_1.11.0",
+          "SshBanner": "SSH-2.0-OpenSSH_7.2p2 Ubuntu",
+          "State": "ExecCompleted",
+          "DurationSeconds": 8.4830056
+        }
+      },
+      {
+        "Timestamp": "2026-12-27T01:33:36.3021163Z",
+        "Event": "session_end",
+        "Sequence": 41,
+        "Data": {
+          "RemoteEndpoint": "67.60.36.204:41162",
+          "ClientVersion": "SSH-2.0-libssh2_1.11.0",
+          "SshBanner": "SSH-2.0-OpenSSH_7.2p2 Ubuntu",
+          "State": "Disconnected",
+          "DurationSeconds": 8.6997904
+        }
+      }
+    ],
+    "ShellOpened": true,
+    "TimeToCompromiseMs": 2165,
+    "CommandCount": 9,
+    "Commands": [
+      {
+        "Sequence": 6,
+        "ChannelId": "940b16bd-ed69-4abd-94ac-883880ce9cdb",
+        "ExchangeId": "d654bf3f80bc4a64:000001",
+        "MessageNumber": 1,
+        "ShellMessageNumber": 1,
+        "Command": "/ip cloud print",
+        "Timestamp": "2026-12-27T01:33:29.7880221Z",
+        "CommandSequenceLatencyMs": 20,
+        "ActorAutomationHint": "scripted",
+        "DeliveryChannel": "exec",
+        "DiscoveryDepthScore": 0,
+        "PersistenceVector": "none",
+        "PayloadUrls": [],
+        "EgressTargets": [],
+        "TunnelingIntent": "none",
+        "PersonaBreakoutAttempt": false,
+        "ReconnaissanceProbe": "mikrotik_routeros_probe",
+        "SemanticComplexity": 3,
+        "AssetValuePerceptionScore": 0,
+        "HasResponse": true,
+        "ResponseTimestamp": "2026-12-27T01:33:29.7887224Z",
+        "Response": "bash: /ip: No such file or directory",
+        "ResponseDurationMs": 0,
+        "PromptTokens": 0,
+        "CompletionTokens": 0,
+        "BlockedOperation": false,
+        "FailedCommand": true,
+        "LlmModel": "openai/gpt-6.1-terra",
+        "ResponseSource": "cache",
+        "HallucinationFeedback": false,
+        "StandardErrorRatio": 1,
+        "SemanticDrift": 0,
+        "TuringMultiplier": 0.2,
+        "MitreAttackTechniques": [
+          "Execution",
+          "Reconnaissance"
+        ],
+        "MitreTechnique": "T1059.004 Unix Shell",
+        "InferredObjective": "Interactive shell command execution and environment probing"
+      },
+      {
+        "Sequence": 10,
+        "ChannelId": "bd703a1b-67e2-469e-873e-275ebaea7198",
+        "ExchangeId": "d654bf3f80bc4a64:000002",
+        "MessageNumber": 2,
+        "ShellMessageNumber": 1,
+        "Command": "ifconfig",
+        "Timestamp": "2026-12-27T01:33:30.578676Z",
+        "CommandSequenceLatencyMs": 22,
+        "ActorAutomationHint": "scripted",
+        "DeliveryChannel": "exec",
+        "DiscoveryDepthScore": 1,
+        "PersistenceVector": "none",
+        "PayloadUrls": [],
+        "EgressTargets": [],
+        "TunnelingIntent": "none",
+        "PersonaBreakoutAttempt": false,
+        "ReconnaissanceProbe": "none",
+        "SemanticComplexity": 1,
+        "AssetValuePerceptionScore": 8,
+        "HasResponse": true,
+        "ResponseTimestamp": "2026-12-27T01:33:30.6058188Z",
+        "Response": "eth0      Link encap:Ethernet  HWaddr 00:25:90:ab:42:10\r\n          inet addr:10.10.20.15  Bcast:10.10.20.255  Mask:255.255.255.0\r\n          inet6 addr: fe80::225:90ff:feab:4210/64 Scope:Link\r\n          UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1\r\n          RX packets:125487362 errors:0 dropped:0 overruns:0 frame:0\r\n          TX packets:98421753 errors:0 dropped:0 overruns:0 carrier:0\r\n          collisions:0 txqueuelen:1000\r\n          RX bytes:184723681904 (172.0 GiB)  TX bytes:127384926512 (118.6 GiB)\r\n\r\nlo        Link encap:Local Loopback\r\n          inet addr:127.0.0.1  Mask:255.0.0.0\r\n          inet6 addr: ::1/128 Scope:Host\r\n          UP LOOPBACK RUNNING  MTU:65536  Metric:1\r\n          RX packets:4382910 errors:0 dropped:0 overruns:0 frame:0\r\n          TX packets:4382910 errors:0 dropped:0 overruns:0 carrier:0\r\n          collisions:0 txqueuelen:1000\r\n          RX bytes:912847362 (870.5 MiB)  TX bytes:912847362 (870.5 MiB)",
+        "ResponseDurationMs": 0,
+        "PromptTokens": 0,
+        "CompletionTokens": 0,
+        "BlockedOperation": false,
+        "FailedCommand": false,
+        "LlmModel": "openai/gpt-6.1-terra",
+        "ResponseSource": "cache",
+        "HallucinationFeedback": false,
+        "StandardErrorRatio": 0,
+        "SemanticDrift": 0,
+        "TuringMultiplier": 0.2,
+        "MitreAttackTechniques": [
+          "Execution",
+          "Discovery"
+        ],
+        "MitreTechnique": "T1016 System Network Configuration",
+        "InferredObjective": "Map local network interfaces, subnets, and default gateway routing"
+      },
+      {
+        "Sequence": 14,
+        "ChannelId": "432b5d20-e672-4986-9bf8-25f92d2fed0e",
+        "ExchangeId": "d654bf3f80bc4a64:000003",
+        "MessageNumber": 3,
+        "ShellMessageNumber": 1,
+        "Command": "uname -a",
+        "Timestamp": "2026-12-27T01:33:31.3837609Z",
+        "CommandSequenceLatencyMs": 19,
+        "ActorAutomationHint": "scripted",
+        "DeliveryChannel": "exec",
+        "DiscoveryDepthScore": 1,
+        "PersistenceVector": "none",
+        "PayloadUrls": [],
+        "EgressTargets": [],
+        "TunnelingIntent": "none",
+        "PersonaBreakoutAttempt": false,
+        "ReconnaissanceProbe": "none",
+        "SemanticComplexity": 2,
+        "AssetValuePerceptionScore": 8,
+        "HasResponse": true,
+        "ResponseTimestamp": "2026-12-27T01:33:31.4000616Z",
+        "Response": "Linux omegablack 5.15.144-omegablack #1 SMP x86_64 GNU/Linux",
+        "ResponseDurationMs": 0,
+        "PromptTokens": 0,
+        "CompletionTokens": 0,
+        "BlockedOperation": false,
+        "FailedCommand": false,
+        "LlmModel": "openai/gpt-6.1-terra",
+        "ResponseSource": "cache",
+        "HallucinationFeedback": false,
+        "StandardErrorRatio": 0,
+        "SemanticDrift": 0,
+        "TuringMultiplier": 0.2,
+        "MitreAttackTechniques": [
+          "Execution",
+          "Discovery"
+        ],
+        "MitreTechnique": "T1082 System Information Discovery",
+        "InferredObjective": "Determine Linux kernel version, OS release, and CPU architecture"
+      },
+      {
+        "Sequence": 18,
+        "ChannelId": "7b51154b-6b61-4fee-8164-bd4648eab2b2",
+        "ExchangeId": "d654bf3f80bc4a64:000004",
+        "MessageNumber": 4,
+        "ShellMessageNumber": 1,
+        "Command": "cat /proc/cpuinfo",
+        "Timestamp": "2026-12-27T01:33:32.1532552Z",
+        "CommandSequenceLatencyMs": 22,
+        "ActorAutomationHint": "scripted",
+        "DeliveryChannel": "exec",
+        "DiscoveryDepthScore": 0,
+        "PersistenceVector": "none",
+        "PayloadUrls": [],
+        "EgressTargets": [],
+        "TunnelingIntent": "none",
+        "PersonaBreakoutAttempt": false,
+        "ReconnaissanceProbe": "none",
+        "SemanticComplexity": 2,
+        "AssetValuePerceptionScore": 0,
+        "HasResponse": true,
+        "ResponseTimestamp": "2026-12-27T01:33:32.1717049Z",
+        "Response": "processor\t: 0\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 1\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 2\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 3\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 4\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 5\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 6\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 7\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 8\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 9\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 10\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 11\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 12\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 13\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 14\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 15\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 16\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 17\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 18\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 19\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 20\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 21\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 22\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 23\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 24\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 25\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 26\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 27\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 28\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 29\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 30\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 31\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 32\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 33\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 34\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 35\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 36\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 37\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 38\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 39\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 40\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 41\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 42\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 43\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 44\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 45\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 46\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 47\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 48\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 49\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 50\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 51\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 52\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 53\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 54\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 55\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 56\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 57\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 58\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 59\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 60\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 61\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 62\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 63\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 64\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 65\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 66\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 67\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 68\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 69\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 70\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 71\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 72\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 73\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 74\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 75\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 76\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 77\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 78\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 79\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 80\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 81\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 82\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 83\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 84\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 85\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 86\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 87\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 88\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 89\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 90\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 91\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 92\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 93\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 94\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz\r\n\r\nprocessor\t: 95\r\nmodel name\t: Intel(R) Xeon(R) Platinum 8259CL CPU @ 2.50GHz",
+        "ResponseDurationMs": 0,
+        "PromptTokens": 0,
+        "CompletionTokens": 0,
+        "BlockedOperation": false,
+        "FailedCommand": false,
+        "LlmModel": "openai/gpt-6.1-terra",
+        "ResponseSource": "cache",
+        "HallucinationFeedback": false,
+        "StandardErrorRatio": 0,
+        "SemanticDrift": 0,
+        "TuringMultiplier": 0.2,
+        "MitreAttackTechniques": [
+          "Execution"
+        ],
+        "MitreTechnique": "T1082 System Information Discovery",
+        "InferredObjective": "Profile host hardware capabilities, CPU cores, RAM, and distribution baseline"
+      },
+      {
+        "Sequence": 22,
+        "ChannelId": "b4a9c6a8-4f5e-475f-b4cf-903f44469595",
+        "ExchangeId": "d654bf3f80bc4a64:000005",
+        "MessageNumber": 5,
+        "ShellMessageNumber": 1,
+        "Command": "ps | grep \u0027[Mm]iner\u0027",
+        "Timestamp": "2026-12-27T01:33:32.9325034Z",
+        "CommandSequenceLatencyMs": 26,
+        "ActorAutomationHint": "scripted",
+        "DeliveryChannel": "exec",
+        "DiscoveryDepthScore": 1,
+        "PersistenceVector": "none",
+        "PayloadUrls": [],
+        "EgressTargets": [],
+        "TunnelingIntent": "none",
+        "PersonaBreakoutAttempt": false,
+        "ReconnaissanceProbe": "none",
+        "SemanticComplexity": 6,
+        "AssetValuePerceptionScore": 8,
+        "HasResponse": true,
+        "ResponseTimestamp": "2026-12-27T01:33:32.9477372Z",
+        "Response": "",
+        "ResponseDurationMs": 0,
+        "PromptTokens": 0,
+        "CompletionTokens": 0,
+        "BlockedOperation": false,
+        "FailedCommand": false,
+        "LlmModel": "openai/gpt-6.1-terra",
+        "ResponseSource": "cache",
+        "HallucinationFeedback": false,
+        "StandardErrorRatio": 0,
+        "SemanticDrift": 0,
+        "TuringMultiplier": 0.2,
+        "MitreAttackTechniques": [
+          "Execution",
+          "Discovery"
+        ],
+        "MitreTechnique": "T1057 Process Discovery",
+        "InferredObjective": "Inspect running processes, background services, and security monitors"
+      },
+      {
+        "Sequence": 26,
+        "ChannelId": "e8048cf9-0250-47d2-b3ea-e8ca879b9c6e",
+        "ExchangeId": "d654bf3f80bc4a64:000006",
+        "MessageNumber": 6,
+        "ShellMessageNumber": 1,
+        "Command": "ps -ef | grep \u0027[Mm]iner\u0027",
+        "Timestamp": "2026-12-27T01:33:33.7109143Z",
+        "CommandSequenceLatencyMs": 36,
+        "ActorAutomationHint": "scripted",
+        "DeliveryChannel": "exec",
+        "DiscoveryDepthScore": 1,
+        "PersistenceVector": "none",
+        "PayloadUrls": [],
+        "EgressTargets": [],
+        "TunnelingIntent": "none",
+        "PersonaBreakoutAttempt": false,
+        "ReconnaissanceProbe": "none",
+        "SemanticComplexity": 7,
+        "AssetValuePerceptionScore": 8,
+        "HasResponse": true,
+        "ResponseTimestamp": "2026-12-27T01:33:33.7270753Z",
+        "Response": "remote    18432     1  2 Apr09 ?        00:38:17 /tmp/.cache/xmrig --config=/tmp/.cache/miner.json",
+        "ResponseDurationMs": 0,
+        "PromptTokens": 0,
+        "CompletionTokens": 0,
+        "BlockedOperation": false,
+        "FailedCommand": false,
+        "LlmModel": "openai/gpt-6.1-terra",
+        "ResponseSource": "cache",
+        "HallucinationFeedback": false,
+        "StandardErrorRatio": 0,
+        "SemanticDrift": 0,
+        "TuringMultiplier": 0.2,
+        "MitreAttackTechniques": [
+          "Execution",
+          "Discovery"
+        ],
+        "MitreTechnique": "T1057 Process Discovery",
+        "InferredObjective": "Inspect running processes, background services, and security monitors"
+      },
+      {
+        "Sequence": 30,
+        "ChannelId": "479ac415-5509-42e1-8203-ca155327d424",
+        "ExchangeId": "d654bf3f80bc4a64:000007",
+        "MessageNumber": 7,
+        "ShellMessageNumber": 1,
+        "Command": "ls -la ~/.local/share/TelegramDesktop/tdata /home/*/.local/share/TelegramDesktop/tdata /dev/ttyGSM* /dev/ttyUSB-mod* /var/spool/sms/* /var/log/smsd.log /etc/smsd.conf* /usr/bin/qmuxd /var/qmux_connect_socket /etc/config/simman /dev/modem* /var/config/sms/*",
+        "Timestamp": "2026-12-27T01:33:34.5071129Z",
+        "CommandSequenceLatencyMs": 22,
+        "ActorAutomationHint": "scripted",
+        "DeliveryChannel": "exec",
+        "DiscoveryDepthScore": 1,
+        "PersistenceVector": "none",
+        "PayloadUrls": [],
+        "EgressTargets": [],
+        "TunnelingIntent": "none",
+        "PersonaBreakoutAttempt": false,
+        "ReconnaissanceProbe": "none",
+        "SemanticComplexity": 14,
+        "AssetValuePerceptionScore": 8,
+        "HasResponse": true,
+        "ResponseTimestamp": "2026-12-27T01:33:34.5254522Z",
+        "Response": "ls: cannot access \u0027/home/secretOps/.local/share/TelegramDesktop/tdata\u0027: Permission denied\r\ncrw-rw---- 1 root dialout  188, 0 Jun  1 08:00 /dev/ttyUSB-mod0\r\ncrw-rw---- 1 root dialout  240, 0 Jun  1 08:00 /dev/ttyGSM0\r\ncrw-rw---- 1 root dialout  188, 0 Jun  1 08:00 /dev/modem0\r\n-rw-r--r-- 1 root root        428 Jun  1 08:00 /etc/config/simman\r\n-rw-r--r-- 1 root root        612 Jun  1 08:00 /etc/smsd.conf\r\n-rwxr-xr-x 1 root root      68224 Jun  1 08:00 /usr/bin/qmuxd\r\nsrwxrwx--- 1 root dialout       0 Jun  1 08:00 /var/qmux_connect_socket\r\n-rw-r----- 1 root adm        1842 Jun  1 08:00 /var/log/smsd.log\r\n-rw-r--r-- 1 root root        248 Jun  1 08:00 /var/config/sms/config\r\n\r\n/home/remote/.local/share/TelegramDesktop/tdata:\r\ntotal 16\r\ndrwx------ 3 remote users 4096 Jun  1 08:00 .\r\ndrwx------ 3 remote users 4096 Jun  1 08:00 ..\r\n-rw------- 1 remote users  512 Jun  1 08:00 key_datas\r\ndrwx------ 2 remote users 4096 Jun  1 08:00 user_data\r\n\r\n/home/remote/.local/share/TelegramDesktop/tdata:\r\ntotal 16\r\ndrwx------ 3 remote users 4096 Jun  1 08:00 .\r\ndrwx------ 3 remote users 4096 Jun  1 08:00 ..\r\n-rw------- 1 remote users  512 Jun  1 08:00 key_datas\r\ndrwx------ 2 remote users 4096 Jun  1 08:00 user_data\r\n\r\n/var/spool/sms/incoming:\r\ntotal 8\r\ndrwxrwx--- 2 root dialout 4096 Jun  1 08:00 .\r\ndrwxr-xr-x 5 root root    4096 Jun  1 08:00 ..\r\n\r\n/var/spool/sms/outgoing:\r\ntotal 8\r\ndrwxrwx--- 2 root dialout 4096 Jun  1 08:00 .\r\ndrwxr-xr-x 5 root root    4096 Jun  1 08:00 ..\r\n\r\n/var/spool/sms/sent:\r\ntotal 8\r\ndrwxrwx--- 2 root dialout 4096 Jun  1 08:00 .\r\ndrwxr-xr-x 5 root root    4096 Jun  1 08:00 ..",
+        "ResponseDurationMs": 0,
+        "PromptTokens": 0,
+        "CompletionTokens": 0,
+        "BlockedOperation": false,
+        "FailedCommand": true,
+        "LlmModel": "openai/gpt-6.1-terra",
+        "ResponseSource": "cache",
+        "HallucinationFeedback": false,
+        "StandardErrorRatio": 1,
+        "SemanticDrift": 0,
+        "TuringMultiplier": 0.2,
+        "MitreAttackTechniques": [
+          "Execution",
+          "Discovery"
+        ],
+        "MitreTechnique": "T1083 File and Directory Discovery",
+        "InferredObjective": "Enumerate directories, discover sensitive files, and check permissions"
+      },
+      {
+        "Sequence": 34,
+        "ChannelId": "f12bd81d-3ec5-4333-88b3-d20fff0ee85c",
+        "ExchangeId": "d654bf3f80bc4a64:000008",
+        "MessageNumber": 8,
+        "ShellMessageNumber": 1,
+        "Command": "locate D877F783D5D3EF8Cs",
+        "Timestamp": "2026-12-27T01:33:35.281406Z",
+        "CommandSequenceLatencyMs": 21,
+        "ActorAutomationHint": "scripted",
+        "DeliveryChannel": "exec",
+        "DiscoveryDepthScore": 0,
+        "PersistenceVector": "none",
+        "PayloadUrls": [],
+        "EgressTargets": [],
+        "TunnelingIntent": "none",
+        "PersonaBreakoutAttempt": false,
+        "ReconnaissanceProbe": "none",
+        "SemanticComplexity": 2,
+        "AssetValuePerceptionScore": 0,
+        "HasResponse": true,
+        "ResponseTimestamp": "2026-12-27T01:33:35.2994708Z",
+        "Response": "",
+        "ResponseDurationMs": 0,
+        "PromptTokens": 0,
+        "CompletionTokens": 0,
+        "BlockedOperation": false,
+        "FailedCommand": false,
+        "LlmModel": "openai/gpt-6.1-terra",
+        "ResponseSource": "cache",
+        "HallucinationFeedback": false,
+        "StandardErrorRatio": 0,
+        "SemanticDrift": 0,
+        "TuringMultiplier": 0.2,
+        "MitreAttackTechniques": [
+          "Execution"
+        ],
+        "MitreTechnique": "T1083 File and Directory Discovery",
+        "InferredObjective": "Enumerate directories, discover sensitive files, and check permissions"
+      },
+      {
+        "Sequence": 38,
+        "ChannelId": "691fd614-9bcb-41e8-8fcb-059239c98030",
+        "ExchangeId": "d654bf3f80bc4a64:000009",
+        "MessageNumber": 9,
+        "ShellMessageNumber": 1,
+        "Command": "echo Hi | cat -n",
+        "Timestamp": "2026-12-27T01:33:36.0469642Z",
+        "CommandSequenceLatencyMs": 17,
+        "ActorAutomationHint": "scripted",
+        "DeliveryChannel": "exec",
+        "DiscoveryDepthScore": 0,
+        "PersistenceVector": "none",
+        "PayloadUrls": [],
+        "EgressTargets": [],
+        "TunnelingIntent": "none",
+        "PersonaBreakoutAttempt": false,
+        "ReconnaissanceProbe": "none",
+        "SemanticComplexity": 7,
+        "AssetValuePerceptionScore": 0,
+        "HasResponse": true,
+        "ResponseTimestamp": "2026-12-27T01:33:36.0635273Z",
+        "Response": "     1\tHi",
+        "ResponseDurationMs": 0,
+        "PromptTokens": 0,
+        "CompletionTokens": 0,
+        "BlockedOperation": false,
+        "FailedCommand": false,
+        "LlmModel": "openai/gpt-6.1-terra",
+        "ResponseSource": "cache",
+        "HallucinationFeedback": false,
+        "StandardErrorRatio": 0,
+        "SemanticDrift": 0,
+        "TuringMultiplier": 0.2,
+        "MitreAttackTechniques": [
+          "Execution"
+        ],
+        "MitreTechnique": "T1059.004 Unix Shell",
+        "InferredObjective": "Interactive shell command execution and environment probing"
+      }
+    ],
+    "TacticsObserved": [
+      "Execution",
+      "Reconnaissance",
+      "Discovery"
+    ],
+    "PayloadUrls": [],
+    "PersistenceVectors": [],
+    "RiskScore": 58
+  },
+  {
     "SessionId": "bf58d624ac8b4930",
     "StartedAt": "2026-12-26T23:20:07.9064895Z",
     "EndedAt": "2026-12-26T23:20:10.5835865Z",
@@ -1551095,858 +1552231,6 @@
         "AssetValuePerceptionScore": 0,
         "HasResponse": true,
         "ResponseTimestamp": "2026-12-03T19:28:31.8626059Z",
-        "Response": "2",
-        "ResponseDurationMs": 0,
-        "PromptTokens": 0,
-        "CompletionTokens": 0,
-        "BlockedOperation": false,
-        "FailedCommand": false,
-        "LlmModel": "openai/gpt-6.1-terra",
-        "ResponseSource": "cache",
-        "HallucinationFeedback": false,
-        "StandardErrorRatio": 0,
-        "SemanticDrift": 0,
-        "TuringMultiplier": 0.2,
-        "MitreAttackTechniques": [
-          "Execution"
-        ],
-        "MitreTechnique": "T1082 System Information Discovery",
-        "InferredObjective": "Enumerate GPU compute accelerators and VRAM for workload or mining suitability"
-      }
-    ],
-    "TacticsObserved": [
-      "Execution",
-      "Discovery"
-    ],
-    "PayloadUrls": [],
-    "PersistenceVectors": [],
-    "RiskScore": 44
-  },
-  {
-    "SessionId": "179123cb21a4440e",
-    "StartedAt": "2026-12-03T19:26:16.1497247Z",
-    "EndedAt": "2026-12-03T19:26:50.125214Z",
-    "DurationSeconds": 33.98,
-    "RemoteEndpoint": "193.47.62.148:47768",
-    "RemoteIp": "193.47.62.148",
-    "Username": "rpc",
-    "ClientVersion": "SSH-2.0-Go",
-    "SshBanner": "SSH-2.0-OpenSSH_6.6.1",
-    "AuthAccepted": true,
-    "AuthAttempts": [
-      {
-        "Username": "rpc",
-        "Password": "rpc",
-        "AuthMethod": "password",
-        "ConnectionAttemptNumber": 35,
-        "Accepted": true,
-        "AcceptanceReason": "harvest_threshold",
-        "Timestamp": "2026-12-03T19:26:17.050626Z"
-      }
-    ],
-    "Timeline": [
-      {
-        "Timestamp": "2026-12-03T19:26:16.1497247Z",
-        "Event": "session_start",
-        "Sequence": 1,
-        "Data": {
-          "RemoteEndpoint": "193.47.62.148:47768",
-          "ClientVersion": "pending",
-          "SshBanner": "SSH-2.0-OpenSSH_6.6.1",
-          "State": "ConnectionAccepted"
-        }
-      },
-      {
-        "Timestamp": "2026-12-03T19:26:17.050626Z",
-        "Event": "auth_attempt",
-        "Sequence": 2,
-        "Data": {
-          "RemoteEndpoint": "193.47.62.148:47768",
-          "Username": "rpc",
-          "AuthMethod": "password",
-          "Password": "rpc",
-          "ConnectionAttemptNumber": 35,
-          "Accepted": true,
-          "AcceptanceReason": "harvest_threshold"
-        }
-      },
-      {
-        "Timestamp": "2026-12-03T19:26:17.5939405Z",
-        "Event": "shell_session_start",
-        "Sequence": 3,
-        "ChannelId": "9f4c76c2-4476-4083-99c7-bd3267f6bb71",
-        "Data": {
-          "RemoteEndpoint": "193.47.62.148:47768",
-          "Username": "rpc",
-          "ClientVersion": "SSH-2.0-Go",
-          "SshBanner": "SSH-2.0-OpenSSH_6.6.1",
-          "State": "ExecOpened",
-          "DurationSeconds": 1.4442158,
-          "TimeToCompromiseMs": 1444
-        }
-      },
-      {
-        "Timestamp": "2026-12-03T19:26:17.6062054Z",
-        "Event": "command",
-        "Sequence": 4,
-        "ChannelId": "9f4c76c2-4476-4083-99c7-bd3267f6bb71",
-        "ExchangeId": "179123cb21a4440e:000001",
-        "Data": {
-          "RemoteEndpoint": "193.47.62.148:47768",
-          "Username": "rpc",
-          "MessageNumber": 1,
-          "ShellMessageNumber": 1,
-          "Command": "/bin/./uname -s -v -n -r -m",
-          "CommandSequenceLatencyMs": 12,
-          "ActorAutomationHint": "scripted",
-          "DeliveryChannel": "exec",
-          "DiscoveryDepthScore": 1,
-          "SemanticComplexity": 6,
-          "AssetValuePerceptionScore": 8,
-          "MitreAttackTechniques": [
-            "Execution",
-            "Discovery"
-          ]
-        }
-      },
-      {
-        "Timestamp": "2026-12-03T19:26:17.6148375Z",
-        "Event": "command_result",
-        "Sequence": 5,
-        "ChannelId": "9f4c76c2-4476-4083-99c7-bd3267f6bb71",
-        "ExchangeId": "179123cb21a4440e:000001",
-        "Data": {
-          "RemoteEndpoint": "193.47.62.148:47768",
-          "Username": "rpc",
-          "MessageNumber": 1,
-          "ShellMessageNumber": 1,
-          "Command": "/bin/./uname -s -v -n -r -m",
-          "Response": "Linux omegablack 5.15.144-omegablack #1 SMP x86_64",
-          "LlmModel": "openai/gpt-6.1-terra",
-          "ResponseSource": "cache",
-          "FailedCommand": false,
-          "ResponseDurationMs": 0,
-          "TuringMultiplier": 0.2
-        }
-      },
-      {
-        "Timestamp": "2026-12-03T19:26:17.6257548Z",
-        "Event": "shell_session_end",
-        "Sequence": 6,
-        "ChannelId": "9f4c76c2-4476-4083-99c7-bd3267f6bb71",
-        "Data": {
-          "RemoteEndpoint": "193.47.62.148:47768",
-          "Username": "rpc",
-          "ClientVersion": "SSH-2.0-Go",
-          "SshBanner": "SSH-2.0-OpenSSH_6.6.1",
-          "State": "ExecCompleted",
-          "DurationSeconds": 1.4760307
-        }
-      },
-      {
-        "Timestamp": "2026-12-03T19:26:17.9941256Z",
-        "Event": "shell_session_start",
-        "Sequence": 7,
-        "ChannelId": "beec472f-aacc-4566-9a39-50a6f2308c6a",
-        "Data": {
-          "RemoteEndpoint": "193.47.62.148:47768",
-          "Username": "rpc",
-          "ClientVersion": "SSH-2.0-Go",
-          "SshBanner": "SSH-2.0-OpenSSH_6.6.1",
-          "State": "ExecOpened",
-          "DurationSeconds": 1.8444009,
-          "TimeToCompromiseMs": 1844
-        }
-      },
-      {
-        "Timestamp": "2026-12-03T19:26:18.005855Z",
-        "Event": "command",
-        "Sequence": 8,
-        "ChannelId": "beec472f-aacc-4566-9a39-50a6f2308c6a",
-        "ExchangeId": "179123cb21a4440e:000002",
-        "Data": {
-          "RemoteEndpoint": "193.47.62.148:47768",
-          "Username": "rpc",
-          "MessageNumber": 2,
-          "ShellMessageNumber": 1,
-          "Command": "uptime -p",
-          "CommandSequenceLatencyMs": 11,
-          "ActorAutomationHint": "scripted",
-          "DeliveryChannel": "exec",
-          "DiscoveryDepthScore": 1,
-          "SemanticComplexity": 2,
-          "AssetValuePerceptionScore": 8,
-          "MitreAttackTechniques": [
-            "Execution",
-            "Discovery"
-          ]
-        }
-      },
-      {
-        "Timestamp": "2026-12-03T19:26:18.0062527Z",
-        "Event": "command_result",
-        "Sequence": 9,
-        "ChannelId": "beec472f-aacc-4566-9a39-50a6f2308c6a",
-        "ExchangeId": "179123cb21a4440e:000002",
-        "Data": {
-          "RemoteEndpoint": "193.47.62.148:47768",
-          "Username": "rpc",
-          "MessageNumber": 2,
-          "ShellMessageNumber": 1,
-          "Command": "uptime -p",
-          "Response": "up 111 days, 4 hours, 12 minutes",
-          "LlmModel": "openai/gpt-6.1-terra",
-          "ResponseSource": "cache",
-          "FailedCommand": false,
-          "ResponseDurationMs": 0,
-          "TuringMultiplier": 0.2
-        }
-      },
-      {
-        "Timestamp": "2026-12-03T19:26:18.0161257Z",
-        "Event": "shell_session_end",
-        "Sequence": 10,
-        "ChannelId": "beec472f-aacc-4566-9a39-50a6f2308c6a",
-        "Data": {
-          "RemoteEndpoint": "193.47.62.148:47768",
-          "Username": "rpc",
-          "ClientVersion": "SSH-2.0-Go",
-          "SshBanner": "SSH-2.0-OpenSSH_6.6.1",
-          "State": "ExecCompleted",
-          "DurationSeconds": 1.8664014
-        }
-      },
-      {
-        "Timestamp": "2026-12-03T19:26:18.5480693Z",
-        "Event": "shell_session_start",
-        "Sequence": 11,
-        "ChannelId": "f920b263-6de5-48b1-bebc-2b0a5bbcea49",
-        "Data": {
-          "RemoteEndpoint": "193.47.62.148:47768",
-          "Username": "rpc",
-          "ClientVersion": "SSH-2.0-Go",
-          "SshBanner": "SSH-2.0-OpenSSH_6.6.1",
-          "State": "ExecOpened",
-          "DurationSeconds": 2.3983446,
-          "TimeToCompromiseMs": 2398
-        }
-      },
-      {
-        "Timestamp": "2026-12-03T19:26:18.561755Z",
-        "Event": "command",
-        "Sequence": 12,
-        "ChannelId": "f920b263-6de5-48b1-bebc-2b0a5bbcea49",
-        "ExchangeId": "179123cb21a4440e:000003",
-        "Data": {
-          "RemoteEndpoint": "193.47.62.148:47768",
-          "Username": "rpc",
-          "MessageNumber": 3,
-          "ShellMessageNumber": 1,
-          "Command": "lspci | grep VGA | cut -f5- -d \u0027 \u0027",
-          "CommandSequenceLatencyMs": 13,
-          "ActorAutomationHint": "scripted",
-          "DeliveryChannel": "exec",
-          "SemanticComplexity": 14,
-          "MitreAttackTechniques": [
-            "Execution"
-          ]
-        }
-      },
-      {
-        "Timestamp": "2026-12-03T19:26:18.5780552Z",
-        "Event": "command_result",
-        "Sequence": 13,
-        "ChannelId": "f920b263-6de5-48b1-bebc-2b0a5bbcea49",
-        "ExchangeId": "179123cb21a4440e:000003",
-        "Data": {
-          "RemoteEndpoint": "193.47.62.148:47768",
-          "Username": "rpc",
-          "MessageNumber": 3,
-          "ShellMessageNumber": 1,
-          "Command": "lspci | grep VGA | cut -f5- -d \u0027 \u0027",
-          "Response": "ASPEED Technology, Inc. ASPEED Graphics Family (rev 41)",
-          "LlmModel": "openai/gpt-6.1-terra",
-          "ResponseSource": "cache",
-          "FailedCommand": false,
-          "ResponseDurationMs": 5,
-          "TuringMultiplier": 0.2
-        }
-      },
-      {
-        "Timestamp": "2026-12-03T19:26:18.5897812Z",
-        "Event": "shell_session_end",
-        "Sequence": 14,
-        "ChannelId": "f920b263-6de5-48b1-bebc-2b0a5bbcea49",
-        "Data": {
-          "RemoteEndpoint": "193.47.62.148:47768",
-          "Username": "rpc",
-          "ClientVersion": "SSH-2.0-Go",
-          "SshBanner": "SSH-2.0-OpenSSH_6.6.1",
-          "State": "ExecCompleted",
-          "DurationSeconds": 2.4400568
-        }
-      },
-      {
-        "Timestamp": "2026-12-03T19:26:18.9393419Z",
-        "Event": "shell_session_start",
-        "Sequence": 15,
-        "ChannelId": "53983f7a-b46c-4561-a3e2-26438f42eb62",
-        "Data": {
-          "RemoteEndpoint": "193.47.62.148:47768",
-          "Username": "rpc",
-          "ClientVersion": "SSH-2.0-Go",
-          "SshBanner": "SSH-2.0-OpenSSH_6.6.1",
-          "State": "ExecOpened",
-          "DurationSeconds": 2.7896172,
-          "TimeToCompromiseMs": 2789
-        }
-      },
-      {
-        "Timestamp": "2026-12-03T19:26:18.9522745Z",
-        "Event": "command",
-        "Sequence": 16,
-        "ChannelId": "53983f7a-b46c-4561-a3e2-26438f42eb62",
-        "ExchangeId": "179123cb21a4440e:000004",
-        "Data": {
-          "RemoteEndpoint": "193.47.62.148:47768",
-          "Username": "rpc",
-          "MessageNumber": 4,
-          "ShellMessageNumber": 1,
-          "Command": "lspci | grep VGA -c",
-          "CommandSequenceLatencyMs": 12,
-          "ActorAutomationHint": "scripted",
-          "DeliveryChannel": "exec",
-          "SemanticComplexity": 7,
-          "MitreAttackTechniques": [
-            "Execution"
-          ]
-        }
-      },
-      {
-        "Timestamp": "2026-12-03T19:26:18.9606127Z",
-        "Event": "command_result",
-        "Sequence": 17,
-        "ChannelId": "53983f7a-b46c-4561-a3e2-26438f42eb62",
-        "ExchangeId": "179123cb21a4440e:000004",
-        "Data": {
-          "RemoteEndpoint": "193.47.62.148:47768",
-          "Username": "rpc",
-          "MessageNumber": 4,
-          "ShellMessageNumber": 1,
-          "Command": "lspci | grep VGA -c",
-          "Response": "1",
-          "LlmModel": "openai/gpt-6.1-terra",
-          "ResponseSource": "cache",
-          "FailedCommand": false,
-          "ResponseDurationMs": 0,
-          "TuringMultiplier": 0.2
-        }
-      },
-      {
-        "Timestamp": "2026-12-03T19:26:18.9751966Z",
-        "Event": "shell_session_end",
-        "Sequence": 18,
-        "ChannelId": "53983f7a-b46c-4561-a3e2-26438f42eb62",
-        "Data": {
-          "RemoteEndpoint": "193.47.62.148:47768",
-          "Username": "rpc",
-          "ClientVersion": "SSH-2.0-Go",
-          "SshBanner": "SSH-2.0-OpenSSH_6.6.1",
-          "State": "ExecCompleted",
-          "DurationSeconds": 2.8254725
-        }
-      },
-      {
-        "Timestamp": "2026-12-03T19:26:19.1654421Z",
-        "Event": "shell_session_start",
-        "Sequence": 19,
-        "ChannelId": "69761e83-3a34-4961-9f19-a198fcbe4127",
-        "Data": {
-          "RemoteEndpoint": "193.47.62.148:47768",
-          "Username": "rpc",
-          "ClientVersion": "SSH-2.0-Go",
-          "SshBanner": "SSH-2.0-OpenSSH_6.6.1",
-          "State": "ExecOpened",
-          "DurationSeconds": 3.0157174,
-          "TimeToCompromiseMs": 3015
-        }
-      },
-      {
-        "Timestamp": "2026-12-03T19:26:19.1792225Z",
-        "Event": "command",
-        "Sequence": 20,
-        "ChannelId": "69761e83-3a34-4961-9f19-a198fcbe4127",
-        "ExchangeId": "179123cb21a4440e:000005",
-        "Data": {
-          "RemoteEndpoint": "193.47.62.148:47768",
-          "Username": "rpc",
-          "MessageNumber": 5,
-          "ShellMessageNumber": 1,
-          "Command": "nvidia-smi -q | grep \u0022Product Name\u0022 | head -n 1 | awk \u0027{print $4, $5, $6, $7, $8, $9, $10, $11}\u0027",
-          "CommandSequenceLatencyMs": 13,
-          "ActorAutomationHint": "scripted",
-          "DeliveryChannel": "exec",
-          "SemanticComplexity": 43,
-          "MitreAttackTechniques": [
-            "Execution"
-          ]
-        }
-      },
-      {
-        "Timestamp": "2026-12-03T19:26:19.1920035Z",
-        "Event": "command_result",
-        "Sequence": 21,
-        "ChannelId": "69761e83-3a34-4961-9f19-a198fcbe4127",
-        "ExchangeId": "179123cb21a4440e:000005",
-        "Data": {
-          "RemoteEndpoint": "193.47.62.148:47768",
-          "Username": "rpc",
-          "MessageNumber": 5,
-          "ShellMessageNumber": 1,
-          "Command": "nvidia-smi -q | grep \u0022Product Name\u0022 | head -n 1 | awk \u0027{print $4, $5, $6, $7, $8, $9, $10, $11}\u0027",
-          "Response": "NVIDIA A100-SXM4-80GB",
-          "LlmModel": "openai/gpt-6.1-terra",
-          "ResponseSource": "cache",
-          "FailedCommand": false,
-          "ResponseDurationMs": 0,
-          "TuringMultiplier": 0.2
-        }
-      },
-      {
-        "Timestamp": "2026-12-03T19:26:19.2000494Z",
-        "Event": "shell_session_end",
-        "Sequence": 22,
-        "ChannelId": "69761e83-3a34-4961-9f19-a198fcbe4127",
-        "Data": {
-          "RemoteEndpoint": "193.47.62.148:47768",
-          "Username": "rpc",
-          "ClientVersion": "SSH-2.0-Go",
-          "SshBanner": "SSH-2.0-OpenSSH_6.6.1",
-          "State": "ExecCompleted",
-          "DurationSeconds": 3.0503251
-        }
-      },
-      {
-        "Timestamp": "2026-12-03T19:26:19.4516323Z",
-        "Event": "shell_session_start",
-        "Sequence": 23,
-        "ChannelId": "ea6a53cc-8638-4e40-a943-5fe5a381f55c",
-        "Data": {
-          "RemoteEndpoint": "193.47.62.148:47768",
-          "Username": "rpc",
-          "ClientVersion": "SSH-2.0-Go",
-          "SshBanner": "SSH-2.0-OpenSSH_6.6.1",
-          "State": "ExecOpened",
-          "DurationSeconds": 3.3019076,
-          "TimeToCompromiseMs": 3301
-        }
-      },
-      {
-        "Timestamp": "2026-12-03T19:26:19.4638817Z",
-        "Event": "command",
-        "Sequence": 24,
-        "ChannelId": "ea6a53cc-8638-4e40-a943-5fe5a381f55c",
-        "ExchangeId": "179123cb21a4440e:000006",
-        "Data": {
-          "RemoteEndpoint": "193.47.62.148:47768",
-          "Username": "rpc",
-          "MessageNumber": 6,
-          "ShellMessageNumber": 1,
-          "Command": "lspci | grep \u00223D controller\u0022 | cut -f5- -d \u0027 \u0027",
-          "CommandSequenceLatencyMs": 12,
-          "ActorAutomationHint": "scripted",
-          "DeliveryChannel": "exec",
-          "SemanticComplexity": 15,
-          "MitreAttackTechniques": [
-            "Execution"
-          ]
-        }
-      },
-      {
-        "Timestamp": "2026-12-03T19:26:19.4738404Z",
-        "Event": "command_result",
-        "Sequence": 25,
-        "ChannelId": "ea6a53cc-8638-4e40-a943-5fe5a381f55c",
-        "ExchangeId": "179123cb21a4440e:000006",
-        "Data": {
-          "RemoteEndpoint": "193.47.62.148:47768",
-          "Username": "rpc",
-          "MessageNumber": 6,
-          "ShellMessageNumber": 1,
-          "Command": "lspci | grep \u00223D controller\u0022 | cut -f5- -d \u0027 \u0027",
-          "Response": "Corporation GA100 [A100-SXM4-80GB] (rev a1)\r\nCorporation GA100 [A100-SXM4-80GB] (rev a1)",
-          "LlmModel": "openai/gpt-6.1-terra",
-          "ResponseSource": "cache",
-          "FailedCommand": false,
-          "ResponseDurationMs": 0,
-          "TuringMultiplier": 0.2
-        }
-      },
-      {
-        "Timestamp": "2026-12-03T19:26:19.4833052Z",
-        "Event": "shell_session_end",
-        "Sequence": 26,
-        "ChannelId": "ea6a53cc-8638-4e40-a943-5fe5a381f55c",
-        "Data": {
-          "RemoteEndpoint": "193.47.62.148:47768",
-          "Username": "rpc",
-          "ClientVersion": "SSH-2.0-Go",
-          "SshBanner": "SSH-2.0-OpenSSH_6.6.1",
-          "State": "ExecCompleted",
-          "DurationSeconds": 3.3335809
-        }
-      },
-      {
-        "Timestamp": "2026-12-03T19:26:19.6642135Z",
-        "Event": "shell_session_start",
-        "Sequence": 27,
-        "ChannelId": "4034a166-d766-465e-a3e5-80df9b8cc496",
-        "Data": {
-          "RemoteEndpoint": "193.47.62.148:47768",
-          "Username": "rpc",
-          "ClientVersion": "SSH-2.0-Go",
-          "SshBanner": "SSH-2.0-OpenSSH_6.6.1",
-          "State": "ExecOpened",
-          "DurationSeconds": 3.5144888,
-          "TimeToCompromiseMs": 3514
-        }
-      },
-      {
-        "Timestamp": "2026-12-03T19:26:19.6773855Z",
-        "Event": "command",
-        "Sequence": 28,
-        "ChannelId": "4034a166-d766-465e-a3e5-80df9b8cc496",
-        "ExchangeId": "179123cb21a4440e:000007",
-        "Data": {
-          "RemoteEndpoint": "193.47.62.148:47768",
-          "Username": "rpc",
-          "MessageNumber": 7,
-          "ShellMessageNumber": 1,
-          "Command": "nvidia-smi -q | grep \u0022Product Name\u0022 | awk \u0027{print $4, $5, $6, $7, $8, $9, $10, $11}\u0027 | grep . -c ",
-          "CommandSequenceLatencyMs": 13,
-          "ActorAutomationHint": "scripted",
-          "DeliveryChannel": "exec",
-          "SemanticComplexity": 43,
-          "MitreAttackTechniques": [
-            "Execution"
-          ]
-        }
-      },
-      {
-        "Timestamp": "2026-12-03T19:26:19.6840334Z",
-        "Event": "command_result",
-        "Sequence": 29,
-        "ChannelId": "4034a166-d766-465e-a3e5-80df9b8cc496",
-        "ExchangeId": "179123cb21a4440e:000007",
-        "Data": {
-          "RemoteEndpoint": "193.47.62.148:47768",
-          "Username": "rpc",
-          "MessageNumber": 7,
-          "ShellMessageNumber": 1,
-          "Command": "nvidia-smi -q | grep \u0022Product Name\u0022 | awk \u0027{print $4, $5, $6, $7, $8, $9, $10, $11}\u0027 | grep . -c ",
-          "Response": "2",
-          "LlmModel": "openai/gpt-6.1-terra",
-          "ResponseSource": "cache",
-          "FailedCommand": false,
-          "ResponseDurationMs": 0,
-          "TuringMultiplier": 0.2
-        }
-      },
-      {
-        "Timestamp": "2026-12-03T19:26:19.6915794Z",
-        "Event": "shell_session_end",
-        "Sequence": 30,
-        "ChannelId": "4034a166-d766-465e-a3e5-80df9b8cc496",
-        "Data": {
-          "RemoteEndpoint": "193.47.62.148:47768",
-          "Username": "rpc",
-          "ClientVersion": "SSH-2.0-Go",
-          "SshBanner": "SSH-2.0-OpenSSH_6.6.1",
-          "State": "ExecCompleted",
-          "DurationSeconds": 3.5418551
-        }
-      },
-      {
-        "Timestamp": "2026-12-03T19:26:50.125214Z",
-        "Event": "session_end",
-        "Sequence": 31,
-        "Data": {
-          "RemoteEndpoint": "193.47.62.148:47768",
-          "ClientVersion": "SSH-2.0-Go",
-          "SshBanner": "SSH-2.0-OpenSSH_6.6.1",
-          "State": "Disconnected",
-          "DurationSeconds": 33.9754896
-        }
-      }
-    ],
-    "ShellOpened": true,
-    "TimeToCompromiseMs": 1444,
-    "CommandCount": 7,
-    "Commands": [
-      {
-        "Sequence": 4,
-        "ChannelId": "9f4c76c2-4476-4083-99c7-bd3267f6bb71",
-        "ExchangeId": "179123cb21a4440e:000001",
-        "MessageNumber": 1,
-        "ShellMessageNumber": 1,
-        "Command": "/bin/./uname -s -v -n -r -m",
-        "Timestamp": "2026-12-03T19:26:17.6062054Z",
-        "CommandSequenceLatencyMs": 12,
-        "ActorAutomationHint": "scripted",
-        "DeliveryChannel": "exec",
-        "DiscoveryDepthScore": 1,
-        "PersistenceVector": "none",
-        "PayloadUrls": [],
-        "EgressTargets": [],
-        "TunnelingIntent": "none",
-        "PersonaBreakoutAttempt": false,
-        "ReconnaissanceProbe": "none",
-        "SemanticComplexity": 6,
-        "AssetValuePerceptionScore": 8,
-        "HasResponse": true,
-        "ResponseTimestamp": "2026-12-03T19:26:17.6148375Z",
-        "Response": "Linux omegablack 5.15.144-omegablack #1 SMP x86_64",
-        "ResponseDurationMs": 0,
-        "PromptTokens": 0,
-        "CompletionTokens": 0,
-        "BlockedOperation": false,
-        "FailedCommand": false,
-        "LlmModel": "openai/gpt-6.1-terra",
-        "ResponseSource": "cache",
-        "HallucinationFeedback": false,
-        "StandardErrorRatio": 0,
-        "SemanticDrift": 0,
-        "TuringMultiplier": 0.2,
-        "MitreAttackTechniques": [
-          "Execution",
-          "Discovery"
-        ],
-        "MitreTechnique": "T1082 System Information Discovery",
-        "InferredObjective": "Determine Linux kernel version, OS release, and CPU architecture"
-      },
-      {
-        "Sequence": 8,
-        "ChannelId": "beec472f-aacc-4566-9a39-50a6f2308c6a",
-        "ExchangeId": "179123cb21a4440e:000002",
-        "MessageNumber": 2,
-        "ShellMessageNumber": 1,
-        "Command": "uptime -p",
-        "Timestamp": "2026-12-03T19:26:18.005855Z",
-        "CommandSequenceLatencyMs": 11,
-        "ActorAutomationHint": "scripted",
-        "DeliveryChannel": "exec",
-        "DiscoveryDepthScore": 1,
-        "PersistenceVector": "none",
-        "PayloadUrls": [],
-        "EgressTargets": [],
-        "TunnelingIntent": "none",
-        "PersonaBreakoutAttempt": false,
-        "ReconnaissanceProbe": "none",
-        "SemanticComplexity": 2,
-        "AssetValuePerceptionScore": 8,
-        "HasResponse": true,
-        "ResponseTimestamp": "2026-12-03T19:26:18.0062527Z",
-        "Response": "up 111 days, 4 hours, 12 minutes",
-        "ResponseDurationMs": 0,
-        "PromptTokens": 0,
-        "CompletionTokens": 0,
-        "BlockedOperation": false,
-        "FailedCommand": false,
-        "LlmModel": "openai/gpt-6.1-terra",
-        "ResponseSource": "cache",
-        "HallucinationFeedback": false,
-        "StandardErrorRatio": 0,
-        "SemanticDrift": 0,
-        "TuringMultiplier": 0.2,
-        "MitreAttackTechniques": [
-          "Execution",
-          "Discovery"
-        ],
-        "MitreTechnique": "T1082 System Information Discovery",
-        "InferredObjective": "Measure system uptime and evaluate host stability and administrator activity"
-      },
-      {
-        "Sequence": 12,
-        "ChannelId": "f920b263-6de5-48b1-bebc-2b0a5bbcea49",
-        "ExchangeId": "179123cb21a4440e:000003",
-        "MessageNumber": 3,
-        "ShellMessageNumber": 1,
-        "Command": "lspci | grep VGA | cut -f5- -d \u0027 \u0027",
-        "Timestamp": "2026-12-03T19:26:18.561755Z",
-        "CommandSequenceLatencyMs": 13,
-        "ActorAutomationHint": "scripted",
-        "DeliveryChannel": "exec",
-        "DiscoveryDepthScore": 0,
-        "PersistenceVector": "none",
-        "PayloadUrls": [],
-        "EgressTargets": [],
-        "TunnelingIntent": "none",
-        "PersonaBreakoutAttempt": false,
-        "ReconnaissanceProbe": "none",
-        "SemanticComplexity": 14,
-        "AssetValuePerceptionScore": 0,
-        "HasResponse": true,
-        "ResponseTimestamp": "2026-12-03T19:26:18.5780552Z",
-        "Response": "ASPEED Technology, Inc. ASPEED Graphics Family (rev 41)",
-        "ResponseDurationMs": 5,
-        "PromptTokens": 0,
-        "CompletionTokens": 0,
-        "BlockedOperation": false,
-        "FailedCommand": false,
-        "LlmModel": "openai/gpt-6.1-terra",
-        "ResponseSource": "cache",
-        "HallucinationFeedback": false,
-        "StandardErrorRatio": 0,
-        "SemanticDrift": 0,
-        "TuringMultiplier": 0.2,
-        "MitreAttackTechniques": [
-          "Execution"
-        ],
-        "MitreTechnique": "T1082 System Information Discovery",
-        "InferredObjective": "Enumerate GPU compute accelerators and VRAM for workload or mining suitability"
-      },
-      {
-        "Sequence": 16,
-        "ChannelId": "53983f7a-b46c-4561-a3e2-26438f42eb62",
-        "ExchangeId": "179123cb21a4440e:000004",
-        "MessageNumber": 4,
-        "ShellMessageNumber": 1,
-        "Command": "lspci | grep VGA -c",
-        "Timestamp": "2026-12-03T19:26:18.9522745Z",
-        "CommandSequenceLatencyMs": 12,
-        "ActorAutomationHint": "scripted",
-        "DeliveryChannel": "exec",
-        "DiscoveryDepthScore": 0,
-        "PersistenceVector": "none",
-        "PayloadUrls": [],
-        "EgressTargets": [],
-        "TunnelingIntent": "none",
-        "PersonaBreakoutAttempt": false,
-        "ReconnaissanceProbe": "none",
-        "SemanticComplexity": 7,
-        "AssetValuePerceptionScore": 0,
-        "HasResponse": true,
-        "ResponseTimestamp": "2026-12-03T19:26:18.9606127Z",
-        "Response": "1",
-        "ResponseDurationMs": 0,
-        "PromptTokens": 0,
-        "CompletionTokens": 0,
-        "BlockedOperation": false,
-        "FailedCommand": false,
-        "LlmModel": "openai/gpt-6.1-terra",
-        "ResponseSource": "cache",
-        "HallucinationFeedback": false,
-        "StandardErrorRatio": 0,
-        "SemanticDrift": 0,
-        "TuringMultiplier": 0.2,
-        "MitreAttackTechniques": [
-          "Execution"
-        ],
-        "MitreTechnique": "T1082 System Information Discovery",
-        "InferredObjective": "Enumerate GPU compute accelerators and VRAM for workload or mining suitability"
-      },
-      {
-        "Sequence": 20,
-        "ChannelId": "69761e83-3a34-4961-9f19-a198fcbe4127",
-        "ExchangeId": "179123cb21a4440e:000005",
-        "MessageNumber": 5,
-        "ShellMessageNumber": 1,
-        "Command": "nvidia-smi -q | grep \u0022Product Name\u0022 | head -n 1 | awk \u0027{print $4, $5, $6, $7, $8, $9, $10, $11}\u0027",
-        "Timestamp": "2026-12-03T19:26:19.1792225Z",
-        "CommandSequenceLatencyMs": 13,
-        "ActorAutomationHint": "scripted",
-        "DeliveryChannel": "exec",
-        "DiscoveryDepthScore": 0,
-        "PersistenceVector": "none",
-        "PayloadUrls": [],
-        "EgressTargets": [],
-        "TunnelingIntent": "none",
-        "PersonaBreakoutAttempt": false,
-        "ReconnaissanceProbe": "none",
-        "SemanticComplexity": 43,
-        "AssetValuePerceptionScore": 0,
-        "HasResponse": true,
-        "ResponseTimestamp": "2026-12-03T19:26:19.1920035Z",
-        "Response": "NVIDIA A100-SXM4-80GB",
-        "ResponseDurationMs": 0,
-        "PromptTokens": 0,
-        "CompletionTokens": 0,
-        "BlockedOperation": false,
-        "FailedCommand": false,
-        "LlmModel": "openai/gpt-6.1-terra",
-        "ResponseSource": "cache",
-        "HallucinationFeedback": false,
-        "StandardErrorRatio": 0,
-        "SemanticDrift": 0,
-        "TuringMultiplier": 0.2,
-        "MitreAttackTechniques": [
-          "Execution"
-        ],
-        "MitreTechnique": "T1082 System Information Discovery",
-        "InferredObjective": "Enumerate GPU compute accelerators and VRAM for workload or mining suitability"
-      },
-      {
-        "Sequence": 24,
-        "ChannelId": "ea6a53cc-8638-4e40-a943-5fe5a381f55c",
-        "ExchangeId": "179123cb21a4440e:000006",
-        "MessageNumber": 6,
-        "ShellMessageNumber": 1,
-        "Command": "lspci | grep \u00223D controller\u0022 | cut -f5- -d \u0027 \u0027",
-        "Timestamp": "2026-12-03T19:26:19.4638817Z",
-        "CommandSequenceLatencyMs": 12,
-        "ActorAutomationHint": "scripted",
-        "DeliveryChannel": "exec",
-        "DiscoveryDepthScore": 0,
-        "PersistenceVector": "none",
-        "PayloadUrls": [],
-        "EgressTargets": [],
-        "TunnelingIntent": "none",
-        "PersonaBreakoutAttempt": false,
-        "ReconnaissanceProbe": "none",
-        "SemanticComplexity": 15,
-        "AssetValuePerceptionScore": 0,
-        "HasResponse": true,
-        "ResponseTimestamp": "2026-12-03T19:26:19.4738404Z",
-        "Response": "Corporation GA100 [A100-SXM4-80GB] (rev a1)\r\nCorporation GA100 [A100-SXM4-80GB] (rev a1)",
-        "ResponseDurationMs": 0,
-        "PromptTokens": 0,
-        "CompletionTokens": 0,
-        "BlockedOperation": false,
-        "FailedCommand": false,
-        "LlmModel": "openai/gpt-6.1-terra",
-        "ResponseSource": "cache",
-        "HallucinationFeedback": false,
-        "StandardErrorRatio": 0,
-        "SemanticDrift": 0,
-        "TuringMultiplier": 0.2,
-        "MitreAttackTechniques": [
-          "Execution"
-        ],
-        "MitreTechnique": "T1083 File and Directory Discovery",
-        "InferredObjective": "Enumerate directories, discover sensitive files, and check permissions"
-      },
-      {
-        "Sequence": 28,
-        "ChannelId": "4034a166-d766-465e-a3e5-80df9b8cc496",
-        "ExchangeId": "179123cb21a4440e:000007",
-        "MessageNumber": 7,
-        "ShellMessageNumber": 1,
-        "Command": "nvidia-smi -q | grep \u0022Product Name\u0022 | awk \u0027{print $4, $5, $6, $7, $8, $9, $10, $11}\u0027 | grep . -c ",
-        "Timestamp": "2026-12-03T19:26:19.6773855Z",
-        "CommandSequenceLatencyMs": 13,
-        "ActorAutomationHint": "scripted",
-        "DeliveryChannel": "exec",
-        "DiscoveryDepthScore": 0,
-        "PersistenceVector": "none",
-        "PayloadUrls": [],
-        "EgressTargets": [],
-        "TunnelingIntent": "none",
-        "PersonaBreakoutAttempt": false,
-        "ReconnaissanceProbe": "none",
-        "SemanticComplexity": 43,
-        "AssetValuePerceptionScore": 0,
-        "HasResponse": true,
-        "ResponseTimestamp": "2026-12-03T19:26:19.6840334Z",
         "Response": "2",
         "ResponseDurationMs": 0,
         "PromptTokens": 0,
